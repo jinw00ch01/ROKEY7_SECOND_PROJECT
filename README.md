@@ -14,6 +14,11 @@ ROKEY 7기 협동로봇 2차 프로젝트 · 2026-04-30 ~ 2026-05-13 (2주) · �
 
 **바로 가기** · [프로덕트 보고서](docs/report/README.md) · [요구사항](docs/report/01-requirements.md) · [아키텍처](docs/report/02-architecture.md) · [동작 흐름](docs/report/03-workflow.md) · [시험 결과](docs/report/06-testing.md) · [문제 해결 기록](docs/report/07-troubleshooting.md) · [회고](docs/report/08-retrospective.md)
 
+<p align="center">
+  <img src="docs/assets/demo-end-to-end.gif" alt="음성 주문 화면과 로봇의 견과류 집기 시연" width="720"><br>
+  <sub>최종 시연 — 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇. 집은 견과류를 컨베이어 위에 내려놓는다.</sub>
+</p>
+
 ---
 
 ## 목차
@@ -58,6 +63,11 @@ ROKEY 7기 협동로봇 2차 프로젝트 · 2026-04-30 ~ 2026-05-13 (2주) · �
 | 말로 하는 주문 | 자유 발화를 로봇이 수행할 수 있는 수량으로 | LLM 분석 + 허용 목록 검증 + 규칙 기반 수량 | [음성·웹](docs/report/04-voice-web-pipeline.md) |
 
 ## 3. 시스템 구성
+
+<p align="center">
+  <img src="docs/assets/system-setup.jpg" alt="로봇, 그리퍼, 작업판, 컨베이어로 이루어진 실제 장비 구성" width="640"><br>
+  <sub>실제 구성 — Doosan M0609 와 그리퍼(카메라 장착), 견과류가 놓인 흰 작업판, 앞쪽의 컨베이어.</sub>
+</p>
 
 ```mermaid
 flowchart LR
@@ -138,6 +148,11 @@ sequenceDiagram
 
 구간별 계약, 상태 머신, 실패 경로는 [03-workflow.md](docs/report/03-workflow.md) 에 있다.
 
+<p align="center">
+  <img src="docs/assets/demo-gripper-pick.gif" alt="그리퍼가 견과류를 집어 옮기는 장면을 여러 각도에서 촬영한 모음" width="640"><br>
+  <sub>집기 한 번 — 접근 → 하강 → 파지 → 상승 → 이송 → 놓기. 여러 각도에서 촬영한 장면 모음이다. 단계별 설명은 <a href="cobot_robot_control/README.md">cobot_robot_control</a>.</sub>
+</p>
+
 ## 5. 핵심 기술
 
 | 영역 | 구현 요점 | 보고서 |
@@ -194,6 +209,11 @@ sequenceDiagram
 
 실패한 테스트 4건은 코드 변경을 테스트가 따라가지 못한 경우이며, 그중 1건은 실제 누락(상태 매핑)을 가리킨다.
 **집기 성공률과 주문당 소요 시간은 측정 기록이 없다.** 검증된 범위와 그렇지 않은 범위는 [06-testing.md](docs/report/06-testing.md) 에 구분해 두었다.
+
+<p align="center">
+  <img src="docs/assets/obb-detection-result.png" alt="견과류 영상에 회전 사각형과 클래스, 신뢰도가 표시된 검출 결과 화면" width="480"><br>
+  <sub>회전 사각형(OBB) 검출 결과 예 — 종류·신뢰도와 함께 물체의 방향이 사각형의 기울기로 나온다. 학습 과정은 <a href="experiments/README.md">experiments</a>.</sub>
+</p>
 
 ## 9. 담당 역할
 
@@ -276,6 +296,7 @@ cobot2/
 ├── scripts/                  # 단계별 검증 스크립트
 ├── docs/
 │   ├── report/               # 프로덕트 보고서 (요구사항 ~ 회고)
+│   ├── assets/               # 시연 GIF, 장비 사진, 구성도, 화면 캡처
 │   ├── 01 ~ 09_*.md          # 팀 작성 운영·설계 문서
 │   └── changelog/            # 일자별 작업 기록
 ├── web_stt_firebase*/        # 레거시 웹 (Firebase)

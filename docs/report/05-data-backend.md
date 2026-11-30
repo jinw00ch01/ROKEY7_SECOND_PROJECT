@@ -51,6 +51,16 @@
 
 `change_amount` 는 부호가 있다. 음수는 차감, 양수는 보충이다. `reason` 에는 어느 단계의 픽인지가 들어간다: `primary_pick_success`, `verify1_pick_success`, `verify2_pick_success` …
 
+<p align="center">
+  <img src="../assets/supabase-inventory.png" alt="Supabase 테이블 편집기의 inventory 테이블. 견과류 4종의 현재 재고가 보인다" width="620"><br>
+  <sub><code>inventory</code> — 종류별 현재 재고. 기본값 1000 에서 줄어든 상태다.</sub>
+</p>
+
+<p align="center">
+  <img src="../assets/supabase-inventory-logs.png" alt="inventory_logs 테이블. 종류, 변화량 -1, 사유, 시각이 행마다 기록되어 있다" width="820"><br>
+  <sub><code>inventory_logs</code> — 픽 한 번이 한 행이다. <code>change_amount</code> 는 −1, <code>reason</code> 으로 본 작업의 픽(<code>primary_pick_success</code>)과 검증 라운드의 보충 픽(<code>verify1_pick_success</code>)이 구분된다.</sub>
+</p>
+
 ### 2.3 `exception_logs`
 
 | 열 | 타입 | 내용 |

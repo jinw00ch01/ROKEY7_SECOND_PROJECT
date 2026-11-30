@@ -6,6 +6,11 @@
 
 ## 1. 전체 시퀀스
 
+<p align="center">
+  <img src="../assets/demo-end-to-end.gif" alt="음성 주문 화면과 로봇의 견과류 집기 시연" width="720"><br>
+  <sub>최종 시연 — 화면의 진행 막대가 "로봇 동작 중"에 머무는 동안 로봇이 조합의 견과류를 하나씩 집어 컨베이어에 놓는다. 화면 아래 "Active Nut" 이 지금 집는 종류다.</sub>
+</p>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -147,6 +152,11 @@ sequenceDiagram
 
 피드백으로 올라오는 stage 이름: `pre_grasp_width → approach → grasp → verify_grip → lift → transit → place → retreat → home`.
 군집 밀기일 때는 `close_gripper → approach → descend → push → retreat → home → open` 이다.
+
+<p align="center">
+  <img src="../assets/demo-gripper-pick.gif" alt="그리퍼가 견과류를 집어 옮기는 장면을 여러 각도에서 촬영한 모음" width="640"><br>
+  <sub>일반 픽의 실제 모습 — 여러 각도에서 촬영한 장면 모음이다.</sub>
+</p>
 
 ## 5. 군집 분산 분기
 

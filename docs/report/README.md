@@ -55,7 +55,23 @@
 
 팀 문서 중 일부 서술은 이후 코드 변경을 반영하지 못했다. 확인된 차이는 [08-retrospective.md](08-retrospective.md) 의 알려진 이슈 표(KI-13)에 모아 두었다. 두 문서가 다르면 **코드와 이 보고서 세트가 기준**이다.
 
-## 4. 작성 기준
+## 4. 시연 자료 (`docs/assets/`)
+
+팀원이 정리한 [기술 문서(Notion)](https://capable-moss-bbd.notion.site/Vision-Nut-Picking-Cobot-Technical-Deep-Dive-3e046f508ab38093bb56ea6585d3b72a)의 영상과 그림을 가져와 관련 문서에 넣었다. 손글씨 메모 사진 한 장은 제외했다.
+
+| 파일 | 내용 | 쓰인 곳 |
+|---|---|---|
+| `demo-end-to-end.gif` | 웹 화면과 로봇 동작을 나란히 담은 최종 시연 | [메인 README](../../README.md), [03](03-workflow.md) |
+| `demo-gripper-pick.gif` | 여러 각도에서 촬영한 집기·이송 장면 | [메인 README](../../README.md), [03](03-workflow.md), [cobot_robot_control](../../cobot_robot_control/README.md) |
+| `system-setup.jpg` | 로봇·작업판·컨베이어 실제 구성 | [메인 README](../../README.md), [02](02-architecture.md) |
+| `architecture-overview.svg` | 네 영역으로 나눈 구성도(팀원 작성) | [02](02-architecture.md) |
+| `web-ui-robot-working.jpg` | "로봇 동작 중" 단계의 웹 화면 | [04](04-voice-web-pipeline.md) |
+| `supabase-inventory.png`, `supabase-inventory-logs.png` | 재고 테이블과 변경 이력 | [05](05-data-backend.md) |
+| `obb-detection-result.png` | 회전 사각형 검출 결과 화면 | [메인 README](../../README.md), [06](06-testing.md), [cobot_object_detection](../../cobot_object_detection/README.md), [experiments](../../experiments/README.md) |
+| `dataset-roboflow-annotated.png`, `dataset-polygon-annotation.png` | Roboflow 라벨링 화면 | [experiments](../../experiments/README.md) |
+| `aabb-baseline-training.png`, `aabb-baseline-confusion-matrix.png`, `aabb-v2-training.png`, `aabb-v3-training.png` | OBB 이전 축 정렬 실험의 학습 곡선·혼동 행렬 | [experiments 부록 A](../../experiments/README.md#부록-a-obb-이전-단계--축-정렬aabb-실험-기록) |
+
+## 5. 작성 기준
 
 - **근거**: 모든 수치·이름은 2026-05-13 기준 `main`(`35bb7a3`) 의 소스와 설정 파일에서 확인한 값이다. 코드 기본값과 YAML 값이 다르면 둘 다 적었다.
 - **검증 수준 표기**: 단위 테스트로 재현한 것, 팀 기록에 실기 확인이 남아 있는 것, 코드상으로만 확인한 것을 구분한다([06-testing.md](06-testing.md)).

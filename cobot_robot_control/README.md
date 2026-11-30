@@ -155,6 +155,11 @@ sequenceDiagram
 | 8 | `retreat` | 배출점 위로 후퇴 → `place_ready=False` | 일반 | — | 3 |
 | 9 | `home` | `movej` 로 홈 복귀 | 일반 | — | 3 |
 
+<p align="center">
+  <img src="../docs/assets/demo-gripper-pick.gif" alt="그리퍼가 견과류를 집어 옮기는 장면을 여러 각도에서 촬영한 모음" width="640"><br>
+  <sub>위 시퀀스의 실제 모습 — 접근해 내려가 집고, 들어 올려 옮긴 뒤 놓는다. 여러 각도에서 촬영한 장면 모음이다.</sub>
+</p>
+
 자세 계산은 [pose_converter.py](cobot_robot_control/pose_converter.py#L28-L65) 가 담당한다. 파지 쪽은 top-down 자세를 고정하고 yaw 만 반영해 `posx = [x, y, z (+80), 0, 180, degrees(yaw)]` 로 만들고, 배출 쪽은 goal 의 ZYZ 세 각을 그대로 쓴다.
 
 **그리퍼 편심 보정.** Doosan 에 설정된 TCP 가 두 손가락의 정중앙과 일치하지 않아, 한쪽 손가락만 견과류에 닿는 현상이 있었다. 보정량 `(dx, dy)` 는 그리퍼 로컬 프레임 기준이므로 yaw 만큼 회전시켜 더한다([motion_sequence.py](cobot_robot_control/motion_sequence.py#L89-L107)).

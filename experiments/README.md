@@ -19,7 +19,7 @@
 | 학습 환경 | Windows 11, RTX 5060 Laptop 8 GB, Python 3.12.10, PyTorch 2.12.0+cu128, Ultralytics 8.4.43 (실험 리포트 기재) |
 | 상세 리포트 | [experiment_03.md](cobot_OD_obb_nano/experiment_03.md), [experiment_04.md](cobot_OD_obb_small/experiment_04.md) (실행 직후 작성된 원본) |
 
-본 문서의 성능 수치는 모두 위 두 리포트와 리포지토리에 남아 있는 `results.csv`, `args.yaml`, `dataset_stats.json` 에서 옮긴 것이다. 새로 측정한 값은 없다.
+본 문서의 성능 수치는 모두 위 두 리포트와 리포지토리에 남아 있는 `results.csv`, `args.yaml`, `dataset_stats.json` 에서 옮긴 것이다. 새로 측정한 값은 없다. 예외는 [부록 A](#부록-a-obb-이전-단계--축-정렬aabb-실험-기록)의 축 정렬(AABB) 실험 수치로, 리포지토리에 산출물이 없어 팀원의 기술 정리 문서에서 옮겼다.
 
 ```mermaid
 flowchart LR
@@ -119,6 +119,20 @@ exp_03 은 "처음 보는 촬영 세션"을 test 에 섞어 넣었고, exp_04 �
 ### 3.3 exp_04 에서 추가된 데이터 정제
 
 통합 단계에서 `[0, 1]` 범위를 미세하게 벗어난 좌표(부동소수 경계 오차) 16줄을 클리핑했다. exp_03 에서는 이 줄들이 학습기에서 무효 라벨로 처리될 수 있었다.
+
+### 3.4 라벨링 과정
+
+라벨링은 Roboflow 에서 했다. 처음에는 축 정렬 박스(AABB)로 라벨을 달았으나, 길쭉하거나 휘어진 견과류가 기울어 놓이면 박스에 배경이 많이 들어갔다. 그래서 외곽을 점으로 찍는 폴리곤 라벨로 바꾸고, 그 외곽에서 회전 사각형(OBB) 형식의 데이터셋을 만들어 학습에 썼다(출처: [팀원 기술 정리](https://capable-moss-bbd.notion.site/Vision-Nut-Picking-Cobot-Technical-Deep-Dive-3e046f508ab38093bb56ea6585d3b72a)).
+
+<p align="center">
+  <img src="../docs/assets/dataset-roboflow-annotated.png" alt="Roboflow 에서 라벨링을 마친 이미지 94장의 목록. 견과류마다 색이 다른 외곽선이 그려져 있다" width="760"><br>
+  <sub>라벨링을 마친 한 묶음(94장). 떨어져 있는 장면과 붙어 있는 장면이 섞여 있다. 원본 캡처에서 작업자 정보가 보이는 왼쪽 패널은 잘라 냈다.</sub>
+</p>
+
+<p align="center">
+  <img src="../docs/assets/dataset-polygon-annotation.png" alt="Roboflow 라벨링 화면. 견과류 여덟 개의 외곽이 클래스별 색 폴리곤으로 둘러져 있다" width="760"><br>
+  <sub>폴리곤 라벨링 화면. 견과류의 실제 외곽을 따라가므로 기울어진 물체에서도 배경이 섞이지 않는다. 라벨링 도중의 화면이라 클래스 표기가 최종 4종 이름과 다르다 — 통합 단계(<code>merge_datasets.py</code>)에서 클래스 ID 를 표준화한다.</sub>
+</p>
 
 ---
 
@@ -289,6 +303,55 @@ python visualize_results.py               # 학습 곡선, 혼동 행렬, 예측
 | 7 | 스크립트에 Windows 절대 경로가 하드코딩되어 있다. nano `yolo_train.py` 의 docstring 은 "YOLOv8s-OBB" 라고 적혀 있으나 실제 기본 가중치는 `yolov8n-obb.pt` 다 | [merge_datasets.py](cobot_OD_obb_nano/merge_datasets.py), [yolo_train.py](cobot_OD_obb_nano/yolo_train.py) | 경로 인자화, docstring 정정 |
 | 8 | 데이터 446장은 하나의 작업대·조명 조건에서 수집됐다 | 소스 구성 | 조명·배경 변화 데이터 추가 |
 | 9 | 리포트가 제안한 TensorRT 변환은 수행되지 않았다 | 두 리포트의 "후속 제안" | export 후 지연 비교 |
+
+---
+
+## 부록 A. OBB 이전 단계 — 축 정렬(AABB) 실험 기록
+
+OBB 로 넘어가기 전에 일반 축 정렬 박스 검출로 세 가지 설정을 비교한 기록이다. **이 실험들의 스크립트·가중치·로그는 리포지토리에 없다.** 아래 설정·수치·그림은 팀원이 정리한 [기술 문서(Notion)](https://capable-moss-bbd.notion.site/Vision-Nut-Picking-Cobot-Technical-Deep-Dive-3e046f508ab38093bb56ea6585d3b72a)에서 옮긴 것이며, 이 리포지토리에서 재확인할 수 없다.
+
+| 실험 | 모델 · 입력 | 바꾼 것 | Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---:|---:|---:|---:|
+| Baseline | YOLOv8n · 640 | 기본 설정(optimizer auto, lr 0.01, 회전 15°, mixup 0) | 98.35% | 97.53% | 98.77% | 79.03% |
+| v2 Optimized | YOLOv8n · 640 | AdamW, lr 0.005, weight decay 0.001, 회전 30°, scale 0.6, mixup 0.15, close mosaic 20 | 94.09% | 90.31% | 95.72% | 67.40% |
+| v3 Small & High-Res | YOLOv8s · 800 | AdamW, lr 0.002, cosine LR, 회전 15°, mixup 0.05 | 98.22% | 96.35% | 98.50% | 79.17% |
+
+Baseline 과 v2 는 마지막 epoch(100), v3 는 기록이 남은 마지막 epoch(96)의 값이다.
+
+<p align="center">
+  <img src="../docs/assets/aabb-baseline-training.png" alt="Baseline 의 학습·검증 손실과 정밀도, 재현율, mAP 곡선" width="860"><br>
+  <sub>Baseline — 손실이 고르게 내려가고 mAP50 은 20 epoch 무렵부터 0.98 근처에 붙는다. mAP50-95 는 0.79 에서 멈춘다.</sub>
+</p>
+
+<p align="center">
+  <img src="../docs/assets/aabb-baseline-confusion-matrix.png" alt="Baseline 의 정규화 혼동 행렬" width="480"><br>
+  <sub>Baseline 혼동 행렬(열 기준 정규화). 4종 사이의 혼동은 캐슈넛↔피스타치오 0.01~0.04 가 전부다. 맨 오른쪽 열은 배경을 견과류로 잘못 잡은 경우의 종류별 비율로, 피스타치오(0.47)와 호두(0.40)에 몰려 있다.</sub>
+</p>
+
+<p align="center">
+  <img src="../docs/assets/aabb-v2-training.png" alt="v2 Optimized 의 학습·검증 손실과 정밀도, 재현율, mAP 곡선" width="860"><br>
+  <sub>v2 — 증강과 규제를 강하게 걸자 검증 지표가 끝까지 흔들리고, 마지막 구간에서 정밀도·재현율·mAP50-95 가 함께 떨어진다.</sub>
+</p>
+
+<p align="center">
+  <img src="../docs/assets/aabb-v3-training.png" alt="v3 Small 고해상도 설정의 학습·검증 손실과 정밀도, 재현율, mAP 곡선" width="860"><br>
+  <sub>v3 — 모델과 해상도를 키웠지만 도달점은 Baseline 과 거의 같다(mAP50-95 0.79).</sub>
+</p>
+
+읽을 수 있는 것은 세 가지다.
+
+1. **증강·규제를 세게 건다고 좋아지지 않았다.** v2 는 Baseline 보다 mAP50-95 가 11.6 %p 낮다.
+2. **모델과 해상도를 키워도 위치 정밀도는 제자리였다.** v3 의 mAP50-95 는 Baseline 과 0.14 %p 차이다. 세 설정 모두 mAP50 은 높고 mAP50-95 는 0.8 을 넘지 못했다.
+3. **축 정렬 박스에는 방향 정보가 없다.** 종류와 중심은 잘 잡아도 그리퍼를 어느 각도로 닫을지는 박스에서 나오지 않는다. 이것이 OBB 로 옮겨 간 직접적인 이유다(§6 의 첫 결정).
+
+OBB 실험(exp_03)의 test mAP50-95 는 0.872 다. 다만 라벨 형식·검출 과제·평가 분할이 달라 위 표와 같은 축에서 순위를 매길 수는 없다.
+
+<p align="center">
+  <img src="../docs/assets/obb-detection-result.png" alt="견과류 영상에 회전 사각형과 클래스, 신뢰도가 표시된 검출 결과 화면" width="480"><br>
+  <sub>OBB 로 옮긴 뒤의 검출 결과 예. 사각형이 물체의 방향을 따라 기울어 있다.</sub>
+</p>
+
+> **리포지토리 기록과의 관계.** [experiment_03.md](cobot_OD_obb_nano/experiment_03.md) 는 기준선으로 축 정렬 실험 `experiment_01`(test mAP@0.5 0.985, mAP@0.5:0.95 0.79)과 `experiment_02`(yolov8s, 회전 증강 10°)를 든다. 위 표의 세 실험이 그 둘과 같은 실행인지는 확인되지 않는다. 수치는 가깝지만 회전 증강 값이 다르고, 리포지토리에는 어느 쪽 산출물도 없다.
 
 ---
 

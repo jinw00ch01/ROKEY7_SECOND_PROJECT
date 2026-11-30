@@ -46,6 +46,13 @@ flowchart TB
 
 ## 3. 계층 구조
 
+<p align="center">
+  <img src="../assets/architecture-overview.svg" alt="웹·AI, Supabase, ROS 2, 로봇 하드웨어 네 영역과 그 사이의 데이터 흐름을 그린 구성도" width="860"><br>
+  <sub>한 장 요약(팀원 작성 도식) — 웹·AI, Supabase, ROS 2, 로봇 하드웨어 네 영역. 갈색 선은 검증 뒤 부족분을 다시 집는 경로다.</sub>
+</p>
+
+위 도식을 계층과 호출 방향까지 풀어 그리면 다음과 같다.
+
 ```mermaid
 flowchart TB
     subgraph L1["표현 계층 — 브라우저"]
@@ -166,6 +173,11 @@ flowchart TB
 | rosbridge | WebSocket (예: `ws://localhost:9090`) | 웹 | 서비스 호출 |
 
 ## 6. 배치
+
+<p align="center">
+  <img src="../assets/system-setup.jpg" alt="로봇, 그리퍼, 작업판, 컨베이어로 이루어진 실제 장비 구성" width="640"><br>
+  <sub>실제 장비 배치 — 로봇 베이스 옆에 흰 작업판, 그 앞에 컨베이어가 가로로 놓인다. 카메라는 그리퍼에 달려 있다.</sub>
+</p>
 
 ```mermaid
 flowchart LR

@@ -20,6 +20,11 @@
 | 빌드 타입 | `ament_python`, 실행 파일 1개(`object_detection_node`) |
 | 의존 | `rclpy`, `sensor_msgs`, `cv_bridge`, `cobot_msgs`, `cobot_config`(실행 시), `ultralytics`(pip, `package.xml` 미기재) |
 
+<p align="center">
+  <img src="../docs/assets/obb-detection-result.png" alt="견과류 영상에 회전 사각형과 클래스, 신뢰도가 표시된 검출 결과 화면" width="480"><br>
+  <sub>출력의 모습 — 견과류마다 클래스·신뢰도와 회전 사각형 하나. 사각형의 기울기(θ)가 이후 파지 각도의 재료가 된다.</sub>
+</p>
+
 ### 운영 그래프에서의 지위
 
 ```mermaid
