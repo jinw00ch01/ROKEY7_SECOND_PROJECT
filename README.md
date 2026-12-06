@@ -14,11 +14,10 @@ ROKEY 7기 협동로봇 2차 프로젝트 · 2026-04-30 ~ 2026-05-13 (2주) · �
 
 **바로 가기** · [시연 영상 (YouTube)](https://youtu.be/r4ntO0uRgcE) · [프로덕트 보고서](docs/report/README.md) · [요구사항](docs/report/01-requirements.md) · [아키텍처](docs/report/02-architecture.md) · [동작 흐름](docs/report/03-workflow.md) · [시험 결과](docs/report/06-testing.md) · [문제 해결 기록](docs/report/07-troubleshooting.md) · [회고](docs/report/08-retrospective.md)
 
+https://github.com/user-attachments/assets/b5312ea5-a9c8-4ad0-96b1-44bab715dc9d
+
 <p align="center">
-  <a href="https://youtu.be/r4ntO0uRgcE">
-    <img src="docs/assets/demo-video-thumbnail.jpg" alt="음성 주문 견과류 Pick & Place 협동로봇 시연 영상 (YouTube)" width="720">
-  </a><br>
-  <sub>▶ 그림을 누르면 YouTube 에서 시연 영상이 열린다. 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇이고, 집은 견과류를 컨베이어 위에 내려놓는다.</sub>
+  <sub>시연 영상. 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇이고, 집은 견과류를 컨베이어 위에 내려놓는다. 재생기가 보이지 않으면 <a href="https://youtu.be/r4ntO0uRgcE">YouTube</a> 에서 볼 수 있다.</sub>
 </p>
 
 ---
