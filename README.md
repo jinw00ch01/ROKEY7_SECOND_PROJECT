@@ -12,11 +12,12 @@
 
 ROKEY 7기 협동로봇 2차 프로젝트 · 2026-04-30 ~ 2026-05-13 (2주) · 팀 프로젝트
 
-**바로 가기** · [프로덕트 보고서](docs/report/README.md) · [요구사항](docs/report/01-requirements.md) · [아키텍처](docs/report/02-architecture.md) · [동작 흐름](docs/report/03-workflow.md) · [시험 결과](docs/report/06-testing.md) · [문제 해결 기록](docs/report/07-troubleshooting.md) · [회고](docs/report/08-retrospective.md)
+**바로 가기** · [시연 영상 (YouTube)](https://youtu.be/r4ntO0uRgcE) · [프로덕트 보고서](docs/report/README.md) · [요구사항](docs/report/01-requirements.md) · [아키텍처](docs/report/02-architecture.md) · [동작 흐름](docs/report/03-workflow.md) · [시험 결과](docs/report/06-testing.md) · [문제 해결 기록](docs/report/07-troubleshooting.md) · [회고](docs/report/08-retrospective.md)
+
+https://github.com/user-attachments/assets/b5312ea5-a9c8-4ad0-96b1-44bab715dc9d
 
 <p align="center">
-  <img src="docs/assets/demo-end-to-end.gif" alt="음성 주문 화면과 로봇의 견과류 집기 시연" width="720"><br>
-  <sub>최종 시연 — 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇. 집은 견과류를 컨베이어 위에 내려놓는다.</sub>
+  <sub>시연 영상. 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇이고, 집은 견과류를 컨베이어 위에 내려놓는다. 재생기가 보이지 않으면 <a href="https://youtu.be/r4ntO0uRgcE">YouTube</a> 에서 볼 수 있다.</sub>
 </p>
 
 ---
@@ -47,10 +48,22 @@ ROKEY 7기 협동로봇 2차 프로젝트 · 2026-04-30 ~ 2026-05-13 (2주) · �
 | 사용자 흐름 | 호출어 → "직업은?" → "포만감은?" → 조합 추천 → 로봇 동작 → 완료 안내 |
 | 대상 물체 | 아몬드 · 캐슈넛 · 피스타치오 · 호두 (4종) |
 | 로봇 | Doosan M0609 (6축) + OnRobot RG2 그리퍼 |
-| 센서·구동기 | Intel RealSense D 시리즈(그리퍼 장착) · Arduino UNO 스텝모터 컨베이어 |
+| 센서·구동기 | Intel RealSense D 시리즈(그리퍼 장착, 발표 자료 표기는 D435i) · Arduino UNO 스텝모터 컨베이어 |
 | 소프트웨어 | ROS 2 Humble · Python · YOLOv8-OBB · React 19 + Vite + Three.js · Supabase |
 | 외부 서비스 | OpenAI Whisper · gpt-4o · ElevenLabs TTS |
 | 규모 | 커밋 103건 · ROS 패키지 11개 · Python 약 11,000줄 · 웹 약 3,700줄 |
+| 발표 · 시연 | 프로젝트 발표 「음성 기반의 사용자 맞춤형 견과류 배식 협동로봇 시스템」 (A그룹 2조) · [시연 영상 (YouTube)](https://youtu.be/r4ntO0uRgcE) |
+
+발표 자료에서 가져온 그림과 내용은 설명에 "발표 자료"라고 적었다. 원본 그림은 [`docs/assets/presentation/`](docs/assets/presentation/) 에 있다. 발표 자료와 리포지토리의 기록이 다른 값은 리포지토리(코드 · 설정 · 실험 리포트)를 따랐다.
+
+**기획 배경 (발표 자료)** — 주제는 무인 견과 디스펜서다. 말 한마디로 맞춤형 견과류 조합이 사용자 앞에 나오게 하는 것이 기획 의도였다.
+
+| 축 | 내용 |
+|---|---|
+| 헬스 스낵 | 아몬드 · 캐슈넛 · 피스타치오 · 호두 4종을 다룬다 |
+| 개인 맞춤형 추천 | 사용자의 직업과 포만감에 따라 견과류 조합과 양을 정한다 |
+| 무인화 | 키오스크, 오피스 라운지, 헬스장 자판기처럼 사람 없이 운영하는 자리를 겨냥한다 |
+| 협동로봇 효용 검증 | 정밀 Pick & Place 와 AI(STT · LLM · CV)를 하나의 데모로 묶고, 품목을 늘릴 수 있는 기반을 만든다 |
 
 ## 2. 해결한 문제
 
@@ -110,7 +123,51 @@ flowchart LR
 웹과 로봇은 **Supabase 의 한 행**을 함께 읽고 쓴다. 웹은 주문을 쓰고 로봇은 진행 상태를 쓴다. ROS 로는 "시작하라"는 신호만 간다.
 계층·배치·인터페이스 목록은 [02-architecture.md](docs/report/02-architecture.md) 에 있다.
 
+<p align="center">
+  <img src="docs/assets/presentation/system-architecture.jpg" alt="발표 자료의 시스템 구성도: 프런트엔드, 백엔드, AI Vision, ROS 2 영역" width="760"><br>
+  <sub>같은 구성을 기술 스택 기준으로 그린 발표 자료의 구성도. 프런트엔드(React · Vite · Three.js · TypeScript, OpenAI Whisper), 백엔드(Supabase, rosbridge), AI Vision(Docker 안의 Ultralytics YOLOv8), ROS 2 쪽의 Doosan M0609 · OnRobot RG2 · Intel RealSense · Arduino 컨베이어로 나뉜다.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/presentation/node-architecture.jpg" alt="발표 자료의 노드 구성도: 웹, Supabase, ROS 2 노드, 하드웨어" width="420"><br>
+  <sub>노드 구성도 (발표 자료). 웹이 Supabase 에 주문을 쓰면 <code>task_manager_node</code> 가 <code>perception_transform_node</code> 와 <code>robot_control_node</code> 를 부르고, <code>supabase_status_bridge</code> 가 진행 상태를 Supabase 로 돌려보낸다.</sub>
+</p>
+
+**개발 환경 (발표 자료)**
+
+| 구분 | 도구 |
+|---|---|
+| 협업 | Slack · Notion · Google Drive |
+| 개발 | Docker · GitHub · VS Code |
+| AI · DB | Roboflow · Supabase |
+| 하드웨어 제어 | ROS 2 · Ubuntu · Arduino · RoboDK |
+
+**Docker 로 맞춘 검출 환경 (발표 자료)** — 검출 노드는 Docker 이미지 하나로 실행한다. 실행 방법은 [README_DOCKER.md](README_DOCKER.md) 에 있다.
+
+| 목적 | 내용 |
+|---|---|
+| 환경 표준화 | Ultralytics YOLO, OpenCV, ROS 2 를 이미지 하나에 담아, 팀원마다 라이브러리 버전이 달라 생기는 설치 오류를 막는다 |
+| 하드웨어 가속 | 컨테이너에 GPU 를 넘겨 CUDA 로 추론한다. GPU 가 없을 때는 `device` 를 `cpu` 로 바꿔 같은 가중치로 돌린다 |
+| 통신 | 호스트 네트워크 모드를 써서 컨테이너와 호스트의 ROS 2 노드가 같은 네트워크에서 토픽을 주고받는다 |
+| 실행 | 명령 한 줄(`docker-compose up -d --build`)로 빌드와 실행을 마친다 |
+
+**Supabase 테이블 (발표 자료)** — 재고는 사람이 세지 않고 DB 가 계산하며, 작업 중에 생긴 예외는 원인 분석에 쓰도록 기록한다.
+
+| 테이블 | 용도 |
+|---|---|
+| `robot_session` | 웹과 ROS 가 함께 보는 실시간 세션 상태. 행은 하나뿐이다 |
+| `inventory` | 견과류 종류별 현재 재고 |
+| `inventory_logs` | 재고가 바뀔 때마다 쌓이는 이력(수량, 사유) |
+| `exception_logs` | 작업 실패와 이상 상태 기록(작업 상태, 위치, 오류 메시지) |
+
+열 구성과 권한 모델은 [05-data-backend.md](docs/report/05-data-backend.md) 에 있다.
+
 ## 4. 동작 흐름
+
+<p align="center">
+  <img src="docs/assets/presentation/service-flow-timeline.png" alt="발표 자료의 주문 처리 타임라인: 대기부터 완료까지 일곱 단계" width="720"><br>
+  <sub>주문 처리 타임라인 (발표 자료). 대기 → 음성 수집 → 추천 → 작업 전달 → 작업 루프 → 검증 → 완료의 일곱 단계다. 아래 시퀀스 다이어그램은 같은 흐름을 구성 요소 사이의 호출로 풀어 쓴 것이다.</sub>
+</p>
 
 ```mermaid
 sequenceDiagram
@@ -153,6 +210,16 @@ sequenceDiagram
   <sub>집기 한 번 — 접근 → 하강 → 파지 → 상승 → 이송 → 놓기. 여러 각도에서 촬영한 장면 모음이다. 단계별 설명은 <a href="cobot_robot_control/README.md">cobot_robot_control</a>.</sub>
 </p>
 
+<p align="center">
+  <img src="docs/assets/presentation/task-manager-flow.jpg" alt="작업 관리자의 주문 큐, 상태 머신, 대상 선택, 재시도 정책" width="820"><br>
+  <sub>작업 관리자 안의 흐름 (발표 자료). 주문을 읽어 큐에 넣고, 상태 머신이 <code>detect_once</code> 로 후보를 받아 대상을 고른 뒤 <code>pick_and_place</code> 를 보낸다. 결과는 재시도 정책을 거쳐 상태 머신으로 돌아온다.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/presentation/conveyor-event-gate.jpg" alt="컨베이어 구동 조건: TCP 위치와 그리퍼 열림이 모두 참일 때 일정 시간 구동" width="820"><br>
+  <sub>컨베이어가 도는 조건 (발표 자료). TCP 가 놓는 위치 안에 있고 그리퍼가 열렸을 때만 <code>place_ready</code> 가 참이 되고, 그 순간 컨베이어가 정해진 시간만큼 돈다.</sub>
+</p>
+
 ## 5. 핵심 기술
 
 | 영역 | 구현 요점 | 보고서 |
@@ -170,6 +237,123 @@ sequenceDiagram
 | **인터페이스** | 액션 1 · 메시지 2 · 서비스 3 | [cobot_msgs](cobot_msgs/README.md) |
 | **기동·설정** | launch 5종, mock ↔ real 전환, 공유 YAML 탐색 순서 | [cobot_bringup](cobot_bringup/README.md) · [cobot_config](cobot_config/README.md) |
 
+아래는 발표 자료에서 다룬 내용을 영역별로 옮긴 것이다.
+
+**검출 모델: 축 정렬 박스에서 회전 박스로 (발표 자료)** — 검출 모델은 세 번 바꿔 가며 골랐다. 표의 수치는 [experiments](experiments/README.md) 의 실험 리포트 기준이다.
+
+| 항목 | 1차 YOLOv8n (축 정렬 박스) | 2차 YOLOv8n-OBB (채택) | 3차 YOLOv8s-OBB |
+|---|---|---|---|
+| test mAP@0.5 | 0.985 | 0.992 | 0.991 |
+| test mAP@0.5:0.95 | 0.79 | 0.872 | 0.894 |
+| 캐슈넛 재현율 | 0.88 | 0.980 | 0.992 |
+| 회전 각 | 나오지 않는다. 따로 계산해야 한다 | 모델이 직접 출력 | 모델이 직접 출력 |
+| 가중치 크기 | — | 6.6 MB | 23.3 MB |
+| 결론 | 폐기 | 운영 모델 | 대안으로 보존 |
+
+2차와 3차는 test 집합이 달라 수치를 그대로 맞비교할 수는 없다([experiments §3.2](experiments/README.md#32-분할)).
+
+- **1차를 버린 이유.** 박스가 축에 맞춰 나와 파지 각을 따로 계산해야 했고, 붙어 있는 견과류가 한 박스로 묶였으며, 길쭉한 캐슈넛이 중복 제거(NMS)에서 빠졌다. 회전각 · 중심 · 자세를 구하는 후처리가 뒤 단계의 부담으로 남았다.
+- **혼동 행렬을 보고 데이터 보강.** 1차 모델의 검증 혼동 행렬에서 캐슈넛이 피스타치오 · 호두 · 배경과 섞였다. 그래서 캐슈넛 비중이 높고 피스타치오와 호두가 섞인 장면 50장을 추가로 촬영했다(데이터셋의 `extra_cashew` 소스). 발표 자료에는 견과류가 없는 빈 배경 사진을 넣는 방안도 적혀 있다.
+- **2차에서 바꾼 것.** 사전학습 가중치 `yolov8n-obb.pt` 로 출력 헤드를 회전 박스용으로 바꾸고, 라벨을 꼭짓점 네 개 형식으로 만들었다. 강한 증강으로 학습한 뒤 증강을 끄고 미세 조정하는 2단계 학습을 넣었고, conf · iou 조합을 훑어 conf 0.40, iou 0.50 에서 F1 이 가장 높다는 것을 확인했다.
+- **3차를 시도한 이유와 결과.** nano 에서 호두의 박스 정밀도가 다른 종류보다 낮아 더 큰 small 모델을 시험했다. 정밀도는 조금 올랐지만 가중치는 약 3.5배, 1단계 학습 시간은 약 27배가 들어 운영 모델은 nano 로 유지했다.
+- **운영 설정.** 신뢰도 임계값은 스윕 최적값 0.40 보다 보수적인 0.75 로 잡았다. 잘못 집어 사이클이 멈추는 손해가 더 크다고 보고 오검출 차단을 우선했다. 추론 해상도는 800 px, 장치는 `cuda:0` 이다.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/assets/presentation/detection-samples-aabb.jpg" alt="1차 축 정렬 박스 모델의 예측 예"><br><sub>1차 — 축 정렬 박스. 종류와 위치는 맞지만 물체가 어느 쪽으로 누워 있는지는 알 수 없다. (발표 자료)</sub></td>
+    <td width="50%" align="center"><img src="docs/assets/presentation/detection-samples-obb.jpg" alt="2차 회전 박스 모델의 예측 예"><br><sub>2차 — 회전 박스(nano). 박스가 물체 방향을 따라 기울고, 붙어 있는 견과류도 하나씩 나뉜다. 윗줄은 처음 보는 촬영 세션이다. (발표 자료)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/presentation/detection-aabb-per-class.jpg" alt="1차 모델의 종류별 지표 막대그래프"><br><sub>1차 모델의 종류별 지표(test). 캐슈넛 재현율과 네 종류의 mAP@0.5:0.95 가 낮다. (발표 자료)</sub></td>
+    <td align="center"><img src="docs/assets/presentation/detection-obb-per-class.jpg" alt="2차 모델의 종류별 지표 막대그래프"><br><sub>2차 모델의 종류별 지표(test). 캐슈넛 재현율이 회복됐고, 호두의 mAP@0.5:0.95 가 가장 낮다. (발표 자료)</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/assets/presentation/aabb-confusion-matrix-counts.jpg" alt="1차 모델의 검증 혼동 행렬" width="520"><br>
+  <sub>1차 모델의 검증 혼동 행렬 (발표 자료). 캐슈넛 열에 피스타치오 · 호두 · 배경으로 빠진 칸이 있다.</sub>
+</p>
+
+**3D 인식과 파지 보정 (발표 자료)**
+
+<p align="center">
+  <img src="docs/assets/presentation/perception-pipeline.jpg" alt="인식 파이프라인: 컬러와 깊이 영상에서 베이스 좌표와 파지 각까지" width="820"><br>
+  <sub>인식 파이프라인 (발표 자료). 컬러 영상은 YOLOv8-OBB 와 중복 제거를 거치고, 깊이 영상은 핀홀 역투영을 거쳐 Hand-Eye 변환에서 만난다. 출력은 베이스 좌표와 파지 각이다.</sub>
+</p>
+
+| 항목 | 내용 |
+|---|---|
+| 깊이 | 회전 박스의 폭과 높이를 0.7배로 줄인 안쪽에서 유효 픽셀의 중앙값을 쓴다. 견과류의 크기와 모양이 제각각이라 생기는 깊이 누락과 이상값의 영향을 줄이기 위해서다. 유효 범위는 50 ~ 1500 mm |
+| 파지 위치와 각 | 회전 박스의 중심을 목표로 하고, 그리퍼가 짧은 축을 가로질러 잡도록 각을 맞춘다. 폭이 높이 이상이면 θ + 90°, 아니면 θ 를 쓰고 범위는 −90° ~ +90° 로 제한한다 |
+| 종류별 파지 보정 | 아몬드 y −1.0 · z −2.5, 캐슈넛 y −0.5 · z −2.0, 피스타치오 y −0.5 · z −2.0, 호두 y −1.0 · z −2.0 (mm, [`pick_offsets.yaml`](cobot_config/config/pick_offsets.yaml)) |
+| 같은 종류를 가르는 최소 거리 | 아몬드 · 캐슈넛 · 피스타치오 20 px, 호두 30 px ([`dedup_thresholds.yaml`](cobot_config/config/dedup_thresholds.yaml)) |
+
+**Pick 검증과 보충 (발표 자료)** — 그리퍼의 파지 감지 신호는 집는 순간에 물체가 있었다는 뜻일 뿐이다. 옮기다 떨어뜨리면 컨베이어에 닿지 않았는데도 성공으로 남는다. 그래서 집을 때의 결과와 실제로 옮겨진 결과를 따로 확인한다.
+
+1. 사이클을 시작할 때 작업판 위의 견과류 개수를 센다.
+2. 주문 수량만큼 집은 뒤 개수를 다시 센다.
+3. 실제 이동량 = 처음 개수 − 나중 개수, 부족분 = 주문 개수 − 실제 이동량.
+4. 부족분이 있으면 같은 집기 루프를 다시 돈다.
+5. 부족분이 0 이 되거나 다섯 라운드에 이르면 끝낸다.
+
+<p align="center">
+  <img src="docs/assets/presentation/verification-flow.jpg" alt="집기 후 재탐지와 개수 비교, 재시도 정책으로 이어지는 순서도" width="820"><br>
+  <sub>집은 뒤 전체를 다시 탐지해 목표 종류의 개수가 줄었는지 본다. 줄지 않았으면 재시도 정책으로 넘어간다. (발표 자료)</sub>
+</p>
+
+**군집 판정과 밀어서 분리 (발표 자료)** — 붙어 있는 견과류는 그리퍼 손가락이 옆 알을 건드려 실패하기 쉽다. 대상 T 와 가장 가까운 이웃 N 의 회전 박스 사이 간격을 구해 군집인지 판정하고, 군집이면 그리퍼를 닫은 채 밀어 떼어 놓는다.
+
+| 단계 | 계산 |
+|---|---|
+| 중심 거리와 방향 | $`d = \lVert N - T \rVert`$, $`u = (N - T) / d`$ |
+| 박스의 투영 반폭 | $`r_i(u) = \tfrac{L_i}{2}\lvert \cos\psi_i\,u_x + \sin\psi_i\,u_y \rvert + \tfrac{S_i}{2}\lvert -\sin\psi_i\,u_x + \cos\psi_i\,u_y \rvert`$ |
+| 간격과 판정 | $`gap = d - r_T(u) - r_N(u)`$, $`gap \lt \tau`$ 이면 군집 |
+| 진입 후보 | 연결선에 수직인 $`a = (-u_y,\ u_x)`$ 로 $`P_A = T + c\,a`$, $`P_B = T - c\,a`$ |
+| 진입점 선택 | 다른 박스 안에 들어가지 않는 후보를 고른다. 둘 다 안전하면 y 가 큰 쪽을 쓰고, 둘 다 막히면 밀기를 포기하고 일반 집기로 넘어간다 |
+| 밀기 종료점 | $`E = T - k\,(P^{\ast} - T)`$. 진입점 $`P^{\ast}`$, 대상 $`T`$, 종료점 $`E`$ 는 한 직선 위에 있다 |
+
+L 과 S 는 박스의 긴 변과 짧은 변, ψ 는 박스의 각도다. 운영 값은 τ = 10 mm, c = 25 mm, k = 1.5 다([`task_manager.yaml`](cobot_task_manager/config/task_manager.yaml)). 밀고 나면 홈으로 돌아가 다시 관측하고, 군집이 남아 있으면 같은 절차를 되풀이한다.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/assets/presentation/cluster-gap.jpg" alt="두 회전 박스 사이의 간격을 구하는 그림"><br><sub>두 회전 박스의 간격. 중심을 잇는 방향으로 각 박스를 투영한 반폭을 중심 거리에서 뺀다. (발표 자료)</sub></td>
+    <td width="50%" align="center"><img src="docs/assets/presentation/cluster-entry-point.jpg" alt="이웃 견과류를 피해 진입점을 고르는 그림"><br><sub>진입점. 이웃이 막고 있는 쪽을 피해 연결선에 수직인 방향에서 내려간다. (발표 자료)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/presentation/cluster-push-path.jpg" alt="진입점에서 대상을 지나 종료점까지 이어지는 직선 밀기 경로" width="300"><br><sub>밀기 경로. 진입점 P* 에서 대상 T 를 지나 종료점 E 까지 직선으로 민다. (발표 자료)</sub></td>
+    <td align="center"><img src="docs/assets/presentation/cluster-push-scene.jpg" alt="군집 분산 시연 영상의 한 장면"><br><sub>군집 분산 시연 영상의 한 장면. (발표 자료)</sub></td>
+  </tr>
+</table>
+
+**음성 대화와 웹 화면 (발표 자료)**
+
+| 항목 | 내용 |
+|---|---|
+| 맞춤 추천 | gpt-4o 가 직업에 맞는 견과류를 고르고(예: 개발자는 눈 건강, 운동선수는 근육), 대화에서 읽은 포만감으로 양을 정한다. 키워드를 맞춰 보는 대신 발화 전체의 뜻을 분석한다 |
+| 예외 처리 | 직업을 끝내 알아듣지 못하면 4종 중 무작위 2종으로, 포만감을 알아듣지 못하면 보통 양으로 진행한다 |
+| 상태 공유 | 로봇이 지금 어느 단계에 있는지를 화면에 바로 보여 준다 |
+| 적응형 테마 | 지금 집는 견과류 종류에 따라 화면의 색이 바뀐다 |
+| 화면과 음성의 역할 | 화면에는 핵심 정보만 짧게 두고, 추천 이유와 자세한 설명은 음성(TTS)으로 전한다 |
+
+<p align="center">
+  <img src="docs/assets/presentation/web-ui-idle-and-working.jpg" alt="웹 화면 두 장: 대기 중과 로봇 동작 중" width="820"><br>
+  <sub>웹 화면 (발표 자료). 왼쪽은 호출어를 기다리는 대기 화면, 오른쪽은 로봇 동작 중 화면으로 주문 문장과 추천 조합, 지금 집는 견과류가 나온다.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/presentation/web-ui-nut-themes.jpg" alt="견과류 종류에 따라 색이 바뀌는 웹 화면 네 장" width="720"><br>
+  <sub>견과류 종류별 화면 (발표 자료). 지금 집는 종류에 따라 3D 지형과 배경의 색이 바뀐다.</sub>
+</p>
+
+**컨베이어 (발표 자료)**
+
+<table>
+  <tr>
+    <td width="62%" align="center"><img src="docs/assets/presentation/conveyor-wiring.jpg" alt="Arduino UNO, 마이크로스텝 드라이버, 스텝모터, 전원의 배선도"><br><sub>배선도. Arduino UNO 가 마이크로스텝 드라이버를 거쳐 스텝모터를 돌린다. (발표 자료)</sub></td>
+    <td width="38%" align="center"><img src="docs/assets/presentation/conveyor-belt.jpg" alt="견과류가 올라간 컨베이어 벨트"><br><sub>견과류를 싣고 가는 컨베이어. (발표 자료)</sub></td>
+  </tr>
+</table>
+
 ## 6. 주요 설계 결정
 
 | 결정 | 버린 대안 | 얻은 것 | 치른 대가 |
@@ -180,8 +364,11 @@ sequenceDiagram
 | 완료는 **개수 관측**으로 판정 | 그리퍼 신호만 신뢰 | 추가 센서 없이 낙하 보정 | 개수만 비교하는 한계 |
 | 컨베이어는 **토픽 에지**로 구동 | 작업 관리자가 직접 호출 | 컨베이어 없이도 전체 동작 | 시간 기반 개루프 |
 | 기록 실패는 **동작을 막지 않음** | 실패 시 중단·재시도 | 네트워크 문제로 멈추지 않음 | 누락을 알기 어려움 |
+| 검출은 **회전 박스(OBB)** 로 | 축 정렬 박스 + 각도 후처리 | 모델이 파지 방향을 직접 출력, 붙은 물체를 따로 인식 | 라벨링 비용, 일부 증강 불가 |
+| 운영 모델은 **nano** | 더 큰 small 모델 | 작은 가중치, 짧은 학습 시간 | 박스 정밀도는 small 보다 조금 낮음 |
+| 신뢰도 임계값은 **보수적으로** | 스윕 최적값 사용 | 오검출로 잘못 집는 일을 줄임 | 놓치는 검출이 늘 수 있음 |
 
-열두 건의 결정 기록(맥락·대안·결과)은 [02-architecture.md §8](docs/report/02-architecture.md#8-설계-결정-기록) 에 있다.
+아래 세 건은 발표 자료의 모델 선택 과정에서 옮겼다. 열두 건의 결정 기록(맥락·대안·결과)은 [02-architecture.md §8](docs/report/02-architecture.md#8-설계-결정-기록) 에 있다.
 
 ## 7. 문제 해결 사례
 
@@ -193,8 +380,14 @@ sequenceDiagram
 | 자세 조회에 **2초** | polling 하는 핸들러가 실행기 스레드를 모두 점유 | 스레드 2 → 4, 타임아웃을 계층으로 |
 | 붙은 **아몬드 두 알이 하나로** 검출 | 크기와 무관한 단일 중복 제거 임계값 | 종류별 임계값을 공유 설정으로 |
 | 로봇이 움직이기 전에 화면이 **완료** | 접수 응답을 완료로 해석 | 완료를 별도 신호(DB 실시간)로 분리 |
+| 1차 모델이 **캐슈넛을 다른 종류나 배경으로** 혼동 | 캐슈넛이 다른 종류와 섞인 장면이 부족 | 캐슈넛 비중을 높인 혼합 장면을 추가 촬영, 이후 회전 박스 모델로 전환 |
 
 열두 건 전체와 되풀이된 패턴은 [07-troubleshooting.md](docs/report/07-troubleshooting.md) 에 있다.
+
+<p align="center">
+  <img src="docs/assets/presentation/detection-overlap-error.jpg" alt="붙어 있는 견과류 주변에 박스가 겹쳐 나온 검출 화면" width="420"><br>
+  <sub>발표 자료의 오류 화면. 붙어 있는 견과류 주변에 신뢰도가 낮은 박스가 겹쳐 나온다. 운영에서는 신뢰도 임계값을 0.75 로 두고 종류별 거리로 중복을 정리한다.</sub>
+</p>
 
 ## 8. 검증 결과
 
@@ -215,6 +408,22 @@ sequenceDiagram
   <sub>회전 사각형(OBB) 검출 결과 예 — 종류·신뢰도와 함께 물체의 방향이 사각형의 기울기로 나온다. 학습 과정은 <a href="experiments/README.md">experiments</a>.</sub>
 </p>
 
+**발표에서 보인 것**
+
+| 항목 | 내용 |
+|---|---|
+| 종류별 집기 | 4종 모두 Pick & Place 에 성공한 장면을 보였다([4. 동작 흐름](#4-동작-흐름)의 모음 영상) |
+| 예외 처리 | 모자란 만큼 다시 집는 보충 이동과, 붙은 견과류를 밀어 떼는 군집 분산을 실기 영상으로 보였다 |
+| 안전 영역 | RoboDK 에 로봇과 작업대 CAD 를 올려 안전 영역을 잡았다. 스테이션에는 작업판 중앙과 네 모서리의 Pick & Place 프로그램과 위험 구역이 들어 있다 |
+| 최종 시연 | [시연 영상 (YouTube)](https://youtu.be/r4ntO0uRgcE) |
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/assets/presentation/refill-pick.jpg" alt="보충 이동 시연 영상의 한 장면"><br><sub>보충 이동 시연 영상의 한 장면. (발표 자료)</sub></td>
+    <td width="50%" align="center"><img src="docs/assets/presentation/robodk-safety-zone.jpg" alt="RoboDK 에 올린 로봇, 작업대, 위험 구역"><br><sub>RoboDK 로 본 안전 영역. 붉은 상자가 위험 구역이다. (발표 자료)</sub></td>
+  </tr>
+</table>
+
 ## 9. 담당 역할
 
 커밋 기록(`jinw00ch01` / `jin_w00_ch01`, 10건)에 근거한 본인 작업이다.
@@ -229,6 +438,8 @@ sequenceDiagram
 | 음성 ↔ 로봇 연결 | 주문 파일 공급자, `/task/start`, 중복 주문 방지 | `b6cecd8` |
 | 문제 해결 | 홈 서비스 교착 수정, 이동 중 프레임 문제의 원인 규명과 대기 도입 | `b6cecd8`, `9133df1` |
 | 마무리 | 실행 매뉴얼, 빈 패키지 제거, 캘리브레이션 튜닝 | `53d33c1`, `4de668b`, `35bb7a3` |
+
+발표 자료의 역할 분담에서 본인이 주도한 영역은 로봇 모션 프로그래밍, 노드 아키텍처, AI 비전 모델링과 학습, STT 엔지니어링, DevOps(Git · Docker 관리)다.
 
 팀 전체의 기여는 [08-retrospective.md §6.2](docs/report/08-retrospective.md#62-기여) 에 커밋 기록 기준으로 정리했다.
 
@@ -297,6 +508,7 @@ cobot2/
 ├── docs/
 │   ├── report/               # 프로덕트 보고서 (요구사항 ~ 회고)
 │   ├── assets/               # 시연 GIF, 장비 사진, 구성도, 화면 캡처
+│   │   └── presentation/     # 발표 자료에서 가져온 그림
 │   ├── 01 ~ 09_*.md          # 팀 작성 운영·설계 문서
 │   └── changelog/            # 일자별 작업 기록
 ├── web_stt_firebase*/        # 레거시 웹 (Firebase)
@@ -355,6 +567,13 @@ cobot2/
 | [cleanup_deletion_proposal.md](docs/cleanup_deletion_proposal.md) | 아카이브·삭제 계획 |
 | [changelog/](docs/changelog/) | 일자별 작업 기록 7건 |
 
+### 발표와 시연
+
+| 자료 | 내용 |
+|---|---|
+| [시연 영상 (YouTube)](https://youtu.be/r4ntO0uRgcE) | 프로젝트 시연 영상 |
+| [`docs/assets/presentation/`](docs/assets/presentation/) | 프로젝트 발표 자료에서 가져온 구성도, 화면, 그래프, 시연 장면 |
+
 팀 문서 일부는 이후 코드 변경을 반영하지 못했다. 확인된 차이는 [회고의 KI-13](docs/report/08-retrospective.md#34-품질문서) 에 있다.
 
 ## 13. 한계와 다음 단계
@@ -367,6 +586,7 @@ cobot2/
 | 컨베이어 | 시간 기반 개루프로, 도착을 확인하지 않는다 |
 | 정지 | 소프트웨어 정지 요청은 진행 중인 모션을 즉시 끊지 못한다. 실기에서는 비상 정지를 우선한다 |
 | 운영 | 컨베이어·rosbridge·웹을 따로 띄워야 한다. 테스트가 자동으로 실행되지 않는다 |
+| 발표에서 꼽은 개선점 | 재고 추적을 재고 부족 알림 같은 실제 기능으로 잇기 · 종류별 고정 보정값 대신 종류와 크기에 따라 달라지는 보정 함수 · 웹의 3D 지형에 견과류 좌표와 깊이를 실시간으로 표시 · 노드를 여러 Docker 컨테이너로 나눠 실행 · 더 많은 데이터와 더 큰 모델로 학습 |
 
 알려진 이슈 32건과 단계별 로드맵은 [08-retrospective.md](docs/report/08-retrospective.md) 에 있다.
 
