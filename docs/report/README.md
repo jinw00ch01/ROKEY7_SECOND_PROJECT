@@ -70,6 +70,10 @@
 | `obb-detection-result.png` | 회전 사각형 검출 결과 화면 | [메인 README](../../README.md), [06](06-testing.md), [cobot_object_detection](../../cobot_object_detection/README.md), [experiments](../../experiments/README.md) |
 | `dataset-roboflow-annotated.png`, `dataset-polygon-annotation.png` | Roboflow 라벨링 화면 | [experiments](../../experiments/README.md) |
 | `aabb-baseline-training.png`, `aabb-baseline-confusion-matrix.png`, `aabb-v2-training.png`, `aabb-v3-training.png` | OBB 이전 축 정렬 실험의 학습 곡선·혼동 행렬 | [experiments 부록 A](../../experiments/README.md#부록-a-obb-이전-단계--축-정렬aabb-실험-기록) |
+| `demo-video-thumbnail.jpg` | [시연 영상 (YouTube)](https://youtu.be/r4ntO0uRgcE) 링크에 쓰는 그림. 발표 자료에 실린 시연 영상의 한 장면이다 | [메인 README](../../README.md) |
+| `presentation/` | 프로젝트 발표 자료에서 가져온 구성도, 웹 화면, 모델 비교 그래프, 알고리즘 그림, 시연 장면 | [메인 README](../../README.md) |
+
+`presentation/` 의 그림은 프로젝트 발표 자료(A그룹 2조)에서 가져왔다. 얼굴이 알아볼 만하게 나온 사진과 다른 곳에서 가져온 그림은 넣지 않았다.
 
 ## 5. 작성 기준
 
