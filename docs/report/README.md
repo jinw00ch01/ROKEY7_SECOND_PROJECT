@@ -61,7 +61,7 @@
 
 | 파일 | 내용 | 쓰인 곳 |
 |---|---|---|
-| `demo-end-to-end.gif` | 웹 화면과 로봇 동작을 나란히 담은 최종 시연 | [메인 README](../../README.md), [03](03-workflow.md) |
+| `demo-end-to-end.gif` | 웹 화면과 로봇 동작을 나란히 담은 최종 시연 | [03](03-workflow.md) |
 | `demo-gripper-pick.gif` | 여러 각도에서 촬영한 집기·이송 장면 | [메인 README](../../README.md), [03](03-workflow.md), [cobot_robot_control](../../cobot_robot_control/README.md) |
 | `system-setup.jpg` | 로봇·작업판·컨베이어 실제 구성 | [메인 README](../../README.md), [02](02-architecture.md) |
 | `architecture-overview.svg` | 네 영역으로 나눈 구성도(팀원 작성) | [02](02-architecture.md) |

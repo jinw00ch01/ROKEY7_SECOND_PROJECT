@@ -18,12 +18,7 @@ ROKEY 7기 협동로봇 2차 프로젝트 · 2026-04-30 ~ 2026-05-13 (2주) · �
   <a href="https://youtu.be/r4ntO0uRgcE">
     <img src="docs/assets/demo-video-thumbnail.jpg" alt="음성 주문 견과류 Pick & Place 협동로봇 시연 영상 (YouTube)" width="720">
   </a><br>
-  <sub>▶ 그림을 누르면 YouTube 에서 시연 영상이 열린다.</sub>
-</p>
-
-<p align="center">
-  <img src="docs/assets/demo-end-to-end.gif" alt="음성 주문 화면과 로봇의 견과류 집기 시연" width="720"><br>
-  <sub>최종 시연 — 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇. 집은 견과류를 컨베이어 위에 내려놓는다.</sub>
+  <sub>▶ 그림을 누르면 YouTube 에서 시연 영상이 열린다. 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇이고, 집은 견과류를 컨베이어 위에 내려놓는다.</sub>
 </p>
 
 ---
