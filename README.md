@@ -313,7 +313,7 @@ sequenceDiagram
 |---|---|
 | 중심 거리와 방향 | $`d = \lVert N - T \rVert`$, $`u = (N - T) / d`$ |
 | 박스의 투영 반폭 | $`r_i(u) = \tfrac{L_i}{2}\lvert \cos\psi_i\,u_x + \sin\psi_i\,u_y \rvert + \tfrac{S_i}{2}\lvert -\sin\psi_i\,u_x + \cos\psi_i\,u_y \rvert`$ |
-| 간격과 판정 | $`gap = d - r_T(u) - r_N(u)`$, $`gap < \tau`$ 이면 군집 |
+| 간격과 판정 | $`gap = d - r_T(u) - r_N(u)`$, $`gap \lt \tau`$ 이면 군집 |
 | 진입 후보 | 연결선에 수직인 $`a = (-u_y,\ u_x)`$ 로 $`P_A = T + c\,a`$, $`P_B = T - c\,a`$ |
 | 진입점 선택 | 다른 박스 안에 들어가지 않는 후보를 고른다. 둘 다 안전하면 y 가 큰 쪽을 쓰고, 둘 다 막히면 밀기를 포기하고 일반 집기로 넘어간다 |
 | 밀기 종료점 | $`E = T - k\,(P^{\ast} - T)`$. 진입점 $`P^{\ast}`$, 대상 $`T`$, 종료점 $`E`$ 는 한 직선 위에 있다 |
