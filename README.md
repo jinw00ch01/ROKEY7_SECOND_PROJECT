@@ -160,6 +160,13 @@ flowchart LR
 | `inventory_logs` | 재고가 바뀔 때마다 쌓이는 이력(수량, 사유) |
 | `exception_logs` | 작업 실패와 이상 상태 기록(작업 상태, 위치, 오류 메시지) |
 
+<table>
+  <tr>
+    <td width="40%" align="center"><img src="docs/assets/supabase-inventory.png" alt="Supabase 테이블 편집기. 왼쪽에 테이블 목록, 오른쪽에 inventory 테이블의 종류별 재고가 보인다"><br><sub>Supabase 테이블 편집기. 왼쪽 목록에 위 네 테이블이 있고, 오른쪽은 종류별 현재 재고(<code>inventory</code>)다.</sub></td>
+    <td width="60%" align="center"><img src="docs/assets/supabase-inventory-logs.png" alt="inventory_logs 테이블. 종류, 변화량, 사유, 시각이 행마다 기록되어 있다"><br><sub><code>inventory_logs</code>. 집기 한 번이 한 행이다. <code>reason</code> 으로 본 작업의 집기(<code>primary_pick_success</code>)와 검증 라운드의 보충 집기(<code>verify1_pick_success</code>)가 구분된다.</sub></td>
+  </tr>
+</table>
+
 열 구성과 권한 모델은 [05-data-backend.md](docs/report/05-data-backend.md) 에 있다.
 
 ## 4. 동작 흐름
@@ -236,6 +243,15 @@ sequenceDiagram
 | **데이터** | 단일 행 실시간 세션, 한 트랜잭션으로 묶은 재고 차감 RPC, 예외 로그 | [05-data-backend](docs/report/05-data-backend.md) |
 | **인터페이스** | 액션 1 · 메시지 2 · 서비스 3 | [cobot_msgs](cobot_msgs/README.md) |
 | **기동·설정** | launch 5종, mock ↔ real 전환, 공유 YAML 탐색 순서 | [cobot_bringup](cobot_bringup/README.md) · [cobot_config](cobot_config/README.md) |
+
+**데이터셋 라벨링** — 로봇 손목 카메라로 찍은 이미지를 Roboflow 에서 라벨링했다. 처음에는 축 정렬 박스로 라벨을 달았고, 이후 견과류의 외곽을 따라 찍는 폴리곤 라벨로 바꿔 거기서 회전 사각형 형식의 데이터셋을 만들었다. 수집 도구는 [nuts_data_recording](nuts_data_recording/README.md), 라벨링 과정은 [experiments §3.4](experiments/README.md#34-라벨링-과정) 에 있다.
+
+<table>
+  <tr>
+    <td width="43%" align="center"><img src="docs/assets/dataset-roboflow-annotated.png" alt="Roboflow 에서 라벨링을 마친 이미지 목록. 견과류마다 색이 다른 외곽선이 그려져 있다"><br><sub>라벨링을 마친 한 묶음. 떨어져 있는 장면과 붙어 있는 장면이 섞여 있다.</sub></td>
+    <td width="57%" align="center"><img src="docs/assets/dataset-polygon-annotation.png" alt="Roboflow 폴리곤 라벨링 화면. 견과류의 외곽이 종류별 색 폴리곤으로 둘러져 있다"><br><sub>폴리곤 라벨링 화면. 실제 외곽을 따라가므로 기울어진 물체에서도 배경이 섞이지 않는다. 라벨링 도중의 화면이라 클래스 표기가 최종 4종 이름과 다르다.</sub></td>
+  </tr>
+</table>
 
 아래는 발표 자료에서 다룬 내용을 영역별로 옮긴 것이다.
 

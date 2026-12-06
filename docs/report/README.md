@@ -66,9 +66,9 @@
 | `system-setup.jpg` | 로봇·작업판·컨베이어 실제 구성 | [메인 README](../../README.md), [02](02-architecture.md) |
 | `architecture-overview.svg` | 네 영역으로 나눈 구성도(팀원 작성) | [02](02-architecture.md) |
 | `web-ui-robot-working.jpg` | "로봇 동작 중" 단계의 웹 화면 | [04](04-voice-web-pipeline.md) |
-| `supabase-inventory.png`, `supabase-inventory-logs.png` | 재고 테이블과 변경 이력 | [05](05-data-backend.md) |
+| `supabase-inventory.png`, `supabase-inventory-logs.png` | 재고 테이블과 변경 이력 | [메인 README](../../README.md), [05](05-data-backend.md) |
 | `obb-detection-result.png` | 회전 사각형 검출 결과 화면 | [메인 README](../../README.md), [06](06-testing.md), [cobot_object_detection](../../cobot_object_detection/README.md), [experiments](../../experiments/README.md) |
-| `dataset-roboflow-annotated.png`, `dataset-polygon-annotation.png` | Roboflow 라벨링 화면 | [experiments](../../experiments/README.md) |
+| `dataset-roboflow-annotated.png`, `dataset-polygon-annotation.png` | Roboflow 라벨링 화면 | [메인 README](../../README.md), [experiments](../../experiments/README.md) |
 | `aabb-baseline-training.png`, `aabb-baseline-confusion-matrix.png`, `aabb-v2-training.png`, `aabb-v3-training.png` | OBB 이전 축 정렬 실험의 학습 곡선·혼동 행렬 | [experiments 부록 A](../../experiments/README.md#부록-a-obb-이전-단계--축-정렬aabb-실험-기록) |
 | `presentation/` | 프로젝트 발표 자료에서 가져온 구성도, 웹 화면, 모델 비교 그래프, 알고리즘 그림, 시연 장면 | [메인 README](../../README.md) |
 
