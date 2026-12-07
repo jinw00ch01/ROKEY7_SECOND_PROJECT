@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/b5312ea5-a9c8-4ad0-96b1-44bab715dc9d
   <sub>시연 영상. 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇이고, 집은 견과류를 컨베이어 위에 내려놓는다. 재생기가 보이지 않으면 <a href="https://youtu.be/r4ntO0uRgcE">YouTube</a> 에서 볼 수 있다.</sub>
 </p>
 
-<!-- 군집 분리 예시 영상 자리 -->
+https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 <p align="center">
   <sub>군집 판정과 밀어서 분리의 실제 예시. 붙어 있는 견과류를 그리퍼를 닫은 채 밀어 떼어 놓은 뒤, 하나씩 집어 컨베이어 위에 내려놓는다. 판정 방법과 밀기 경로는 <a href="#cluster-push">5. 핵심 기술의 군집 판정과 밀어서 분리</a>에, 구현은 <a href="docs/08_cluster_handling_implementation.md">군집 처리 구현 보고</a>에 있다.</sub>
