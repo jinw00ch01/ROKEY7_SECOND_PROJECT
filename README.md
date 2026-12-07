@@ -62,7 +62,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 발표 자료에서 가져온 그림과 내용은 설명에 "발표 자료"라고 적었다. 원본 그림은 [`docs/assets/presentation/`](docs/assets/presentation/) 에 있다. 발표 자료와 리포지토리의 기록이 다른 값은 리포지토리(코드 · 설정 · 실험 리포트)를 따랐다.
 
-**기획 배경 (발표 자료)** — 주제는 무인 견과 디스펜서다. 말 한마디로 맞춤형 견과류 조합이 사용자 앞에 나오게 하는 것이 기획 의도였다.
+**기획 배경 (발표 자료)**
+
+주제는 무인 견과 디스펜서다. 말 한마디로 맞춤형 견과류 조합이 사용자 앞에 나오게 하려고 기획했다.
 
 | 축 | 내용 |
 |---|---|
@@ -75,17 +77,17 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 | 문제 | 왜 어려운가 | 이 시스템의 답 | 상세 |
 |---|---|---|---|
-| 작고 비슷하고 방향이 제각각인 물체 | 축 정렬 상자로는 파지 방향을 알 수 없다 | 회전 사각형(OBB) 검출 → 짧은 변 방향으로 파지 각 계산 | [검출](cobot_object_detection/README.md) · [3D 인식](cobot_perception/README.md) |
-| 로봇이 움직이는 동안 찍힌 영상 | 과거 프레임 + 현재 자세 = 엉뚱한 좌표 | 요청 **이후**의 프레임만 모아 한 번에 추론·변환 | [3D 인식](cobot_perception/README.md) |
-| 서로 붙어 있는 견과류 | 그리퍼 손가락이 옆 알을 튕겨 낸다 | 가장자리 간격으로 군집 판정 → 그리퍼를 닫은 채 밀어 분리 | [작업 관리](cobot_task_manager/README.md) |
-| 조용한 실패 | 이송 중 떨어뜨려도 "성공"으로 끝난다 | 작업 전후 개수를 다시 세어 부족분을 보충 | [동작 흐름](docs/report/03-workflow.md) |
-| 말로 하는 주문 | 자유 발화를 로봇이 수행할 수 있는 수량으로 | LLM 분석 + 허용 목록 검증 + 규칙 기반 수량 | [음성·웹](docs/report/04-voice-web-pipeline.md) |
+| 작고 비슷하고 방향이 제각각인 물체 | 축 정렬 상자로는 파지 방향을 알 수 없다 | 회전 사각형(OBB)으로 검출하고 짧은 변 방향으로 파지 각을 계산한다 | [검출](cobot_object_detection/README.md) · [3D 인식](cobot_perception/README.md) |
+| 로봇이 움직이는 동안 찍힌 영상 | 과거 프레임에 현재 자세를 쓰면 엉뚱한 좌표가 나온다 | 요청 **이후**의 프레임만 모아 한 번에 추론하고 변환한다 | [3D 인식](cobot_perception/README.md) |
+| 서로 붙어 있는 견과류 | 그리퍼 손가락이 옆 알을 튕겨 낸다 | 가장자리 간격으로 군집을 판정하고 그리퍼를 닫은 채 밀어 분리한다 | [작업 관리](cobot_task_manager/README.md) |
+| 조용한 실패 | 이송 중 떨어뜨려도 "성공"으로 끝난다 | 작업 전후 개수를 다시 세어 부족분을 보충한다 | [동작 흐름](docs/report/03-workflow.md) |
+| 말로 하는 주문 | 자유 발화를 로봇이 집을 수 있는 수량으로 바꿔야 한다 | LLM 으로 분석하고, 허용 목록으로 검증하고, 수량은 규칙으로 정한다 | [음성·웹](docs/report/04-voice-web-pipeline.md) |
 
 ## 3. 시스템 구성
 
 <p align="center">
   <img src="docs/assets/system-setup.jpg" alt="로봇, 그리퍼, 작업판, 컨베이어로 이루어진 실제 장비 구성" width="640"><br>
-  <sub>실제 구성 — Doosan M0609 와 그리퍼(카메라 장착), 견과류가 놓인 흰 작업판, 앞쪽의 컨베이어.</sub>
+  <sub>실제 구성. Doosan M0609 와 그리퍼(카메라 장착), 견과류가 놓인 흰 작업판, 앞쪽의 컨베이어.</sub>
 </p>
 
 <p align="center">
@@ -115,7 +117,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 | AI · DB | Roboflow · Supabase |
 | 하드웨어 제어 | ROS 2 · Ubuntu · Arduino · RoboDK |
 
-**Docker 로 맞춘 검출 환경 (발표 자료)** — 검출 노드는 Docker 이미지 하나로 실행한다. 실행 방법은 [README_DOCKER.md](README_DOCKER.md) 에 있다.
+**Docker 로 맞춘 검출 환경 (발표 자료)**
+
+검출 노드는 Docker 이미지 하나로 실행한다. 실행 방법은 [README_DOCKER.md](README_DOCKER.md) 에 있다.
 
 | 목적 | 내용 |
 |---|---|
@@ -124,7 +128,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 | 통신 | 호스트 네트워크 모드를 써서 컨테이너와 호스트의 ROS 2 노드가 같은 네트워크에서 토픽을 주고받는다 |
 | 실행 | 명령 한 줄(`docker-compose up -d --build`)로 빌드와 실행을 마친다 |
 
-**Supabase 테이블 (발표 자료)** — 재고는 사람이 세지 않고 DB 가 계산하며, 작업 중에 생긴 예외는 원인 분석에 쓰도록 기록한다.
+**Supabase 테이블 (발표 자료)**
+
+재고는 사람이 세지 않고 DB 가 계산하며, 작업 중에 생긴 예외는 원인 분석에 쓰도록 기록한다.
 
 | 테이블 | 용도 |
 |---|---|
@@ -158,7 +164,7 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 <p align="center">
   <img src="docs/assets/demo-gripper-pick.gif" alt="그리퍼가 견과류를 집어 옮기는 장면을 여러 각도에서 촬영한 모음" width="640"><br>
-  <sub>집기 한 번 — 접근 → 하강 → 파지 → 상승 → 이송 → 놓기. 여러 각도에서 촬영한 장면 모음이다. 단계별 설명은 <a href="cobot_robot_control/README.md">cobot_robot_control</a>.</sub>
+  <sub>집기 한 번은 접근 → 하강 → 파지 → 상승 → 이송 → 놓기 순서다. 여러 각도에서 촬영한 장면을 모았다. 단계별 설명은 <a href="cobot_robot_control/README.md">cobot_robot_control</a> 에 있다.</sub>
 </p>
 
 <p align="center">
@@ -188,7 +194,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 | **인터페이스** | 액션 1 · 메시지 2 · 서비스 3 | [cobot_msgs](cobot_msgs/README.md) |
 | **기동·설정** | launch 5종, mock ↔ real 전환, 공유 YAML 탐색 순서 | [cobot_bringup](cobot_bringup/README.md) · [cobot_config](cobot_config/README.md) |
 
-**데이터셋 라벨링** — 로봇 손목 카메라로 찍은 이미지를 Roboflow 에서 라벨링했다. 처음에는 축 정렬 박스로 라벨을 달았고, 이후 견과류의 외곽을 따라 찍는 폴리곤 라벨로 바꿔 거기서 회전 사각형 형식의 데이터셋을 만들었다. 수집 도구는 [nuts_data_recording](nuts_data_recording/README.md), 라벨링 과정은 [experiments §3.4](experiments/README.md#34-라벨링-과정) 에 있다.
+**데이터셋 라벨링**
+
+로봇 손목 카메라로 찍은 이미지를 Roboflow 에서 라벨링했다. 처음에는 축 정렬 박스로 라벨을 달았고, 이후 견과류의 외곽을 따라 찍는 폴리곤 라벨로 바꿔 거기서 회전 사각형 형식의 데이터셋을 만들었다. 수집 도구는 [nuts_data_recording](nuts_data_recording/README.md), 라벨링 과정은 [experiments §3.4](experiments/README.md#34-라벨링-과정) 에 있다.
 
 <table>
   <tr>
@@ -199,7 +207,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 아래는 발표 자료에서 다룬 내용을 영역별로 옮긴 것이다.
 
-**검출 모델: 축 정렬 박스에서 회전 박스로 (발표 자료)** — 검출 모델은 세 번 바꿔 가며 골랐다. 표의 수치는 [experiments](experiments/README.md) 의 실험 리포트 기준이다.
+**검출 모델: 축 정렬 박스에서 회전 박스로 (발표 자료)**
+
+검출 모델은 세 번 바꿔 가며 골랐다. 표의 수치는 [experiments](experiments/README.md) 의 실험 리포트 기준이다.
 
 | 항목 | 1차 YOLOv8n (축 정렬 박스) | 2차 YOLOv8n-OBB (채택) | 3차 YOLOv8s-OBB |
 |---|---|---|---|
@@ -212,16 +222,16 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 2차와 3차는 test 집합이 달라 수치를 그대로 맞비교할 수는 없다([experiments §3.2](experiments/README.md#32-분할)).
 
-- **1차를 버린 이유.** 박스가 축에 맞춰 나와 파지 각을 따로 계산해야 했고, 붙어 있는 견과류가 한 박스로 묶였으며, 길쭉한 캐슈넛이 중복 제거(NMS)에서 빠졌다. 회전각 · 중심 · 자세를 구하는 후처리가 뒤 단계의 부담으로 남았다.
-- **혼동 행렬을 보고 데이터 보강.** 1차 모델의 검증 혼동 행렬에서 캐슈넛이 피스타치오 · 호두 · 배경과 섞였다. 그래서 캐슈넛 비중이 높고 피스타치오와 호두가 섞인 장면 50장을 추가로 촬영했다(데이터셋의 `extra_cashew` 소스). 발표 자료에는 견과류가 없는 빈 배경 사진을 넣는 방안도 적혀 있다.
-- **2차에서 바꾼 것.** 사전학습 가중치 `yolov8n-obb.pt` 로 출력 헤드를 회전 박스용으로 바꾸고, 라벨을 꼭짓점 네 개 형식으로 만들었다. 강한 증강으로 학습한 뒤 증강을 끄고 미세 조정하는 2단계 학습을 넣었고, conf · iou 조합을 훑어 conf 0.40, iou 0.50 에서 F1 이 가장 높다는 것을 확인했다.
-- **3차를 시도한 이유와 결과.** nano 에서 호두의 박스 정밀도가 다른 종류보다 낮아 더 큰 small 모델을 시험했다. 정밀도는 조금 올랐지만 가중치는 약 3.5배, 1단계 학습 시간은 약 27배가 들어 운영 모델은 nano 로 유지했다.
-- **운영 설정.** 신뢰도 임계값은 스윕 최적값 0.40 보다 보수적인 0.75 로 잡았다. 잘못 집어 사이클이 멈추는 손해가 더 크다고 보고 오검출 차단을 우선했다. 추론 해상도는 800 px, 장치는 `cuda:0` 이다.
+- 1차는 버렸다. 박스가 축에 맞춰 나와 파지 각을 따로 계산해야 했고, 붙어 있는 견과류가 한 박스로 묶였으며, 길쭉한 캐슈넛이 중복 제거(NMS)에서 빠졌다. 회전각 · 중심 · 자세를 구하는 후처리가 뒤 단계의 부담으로 남았다.
+- 1차 모델의 검증 혼동 행렬에서 캐슈넛이 피스타치오 · 호두 · 배경과 섞였다. 그래서 캐슈넛 비중이 높고 피스타치오와 호두가 섞인 장면 50장을 추가로 촬영했다(데이터셋의 `extra_cashew` 소스). 발표 자료에는 견과류가 없는 빈 배경 사진을 넣는 방안도 적혀 있다.
+- 2차에서는 사전학습 가중치 `yolov8n-obb.pt` 로 출력 헤드를 회전 박스용으로 바꾸고, 라벨을 꼭짓점 네 개 형식으로 만들었다. 강한 증강으로 학습한 뒤 증강을 끄고 미세 조정하는 2단계 학습을 넣었고, conf · iou 조합을 훑어 conf 0.40, iou 0.50 에서 F1 이 가장 높다는 것을 확인했다.
+- 3차는 nano 에서 호두의 박스 정밀도가 다른 종류보다 낮아 더 큰 small 모델을 시험한 것이다. 정밀도는 조금 올랐지만 가중치는 약 3.5배, 1단계 학습 시간은 약 27배가 들어 운영 모델은 nano 로 유지했다.
+- 운영에서는 신뢰도 임계값을 스윕 최적값 0.40 보다 보수적인 0.75 로 잡았다. 잘못 집어 사이클이 멈추는 손해가 더 크다고 보고 오검출 차단을 우선했다. 추론 해상도는 800 px, 장치는 `cuda:0` 이다.
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/assets/presentation/detection-samples-aabb.jpg" alt="1차 축 정렬 박스 모델의 예측 예"><br><sub>1차 — 축 정렬 박스. 종류와 위치는 맞지만 물체가 어느 쪽으로 누워 있는지는 알 수 없다. (발표 자료)</sub></td>
-    <td width="50%" align="center"><img src="docs/assets/presentation/detection-samples-obb.jpg" alt="2차 회전 박스 모델의 예측 예"><br><sub>2차 — 회전 박스(nano). 박스가 물체 방향을 따라 기울고, 붙어 있는 견과류도 하나씩 나뉜다. 윗줄은 처음 보는 촬영 세션이다. (발표 자료)</sub></td>
+    <td width="50%" align="center"><img src="docs/assets/presentation/detection-samples-aabb.jpg" alt="1차 축 정렬 박스 모델의 예측 예"><br><sub>1차 모델(축 정렬 박스). 종류와 위치는 맞지만 물체가 어느 쪽으로 누워 있는지는 알 수 없다. (발표 자료)</sub></td>
+    <td width="50%" align="center"><img src="docs/assets/presentation/detection-samples-obb.jpg" alt="2차 회전 박스 모델의 예측 예"><br><sub>2차 모델(회전 박스, nano). 박스가 물체 방향을 따라 기울고, 붙어 있는 견과류도 하나씩 나뉜다. 윗줄은 처음 보는 촬영 세션이다. (발표 자료)</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/presentation/detection-aabb-per-class.jpg" alt="1차 모델의 종류별 지표 막대그래프"><br><sub>1차 모델의 종류별 지표(test). 캐슈넛 재현율과 네 종류의 mAP@0.5:0.95 가 낮다. (발표 자료)</sub></td>
@@ -248,7 +258,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 | 종류별 파지 보정 | 아몬드 y −1.0 · z −2.5, 캐슈넛 y −0.5 · z −2.0, 피스타치오 y −0.5 · z −2.0, 호두 y −1.0 · z −2.0 (mm, [`pick_offsets.yaml`](cobot_config/config/pick_offsets.yaml)) |
 | 같은 종류를 가르는 최소 거리 | 아몬드 · 캐슈넛 · 피스타치오 20 px, 호두 30 px ([`dedup_thresholds.yaml`](cobot_config/config/dedup_thresholds.yaml)) |
 
-**Pick 검증과 보충 (발표 자료)** — 그리퍼의 파지 감지 신호는 집는 순간에 물체가 있었다는 뜻일 뿐이다. 옮기다 떨어뜨리면 컨베이어에 닿지 않았는데도 성공으로 남는다. 그래서 집을 때의 결과와 실제로 옮겨진 결과를 따로 확인한다.
+**Pick 검증과 보충 (발표 자료)**
+
+그리퍼의 파지 감지 신호는 집는 순간에 물체가 있었다는 뜻일 뿐이다. 옮기다 떨어뜨리면 컨베이어에 닿지 않았는데도 성공으로 남는다. 그래서 집을 때의 결과와 실제로 옮겨진 결과를 따로 확인한다.
 
 1. 사이클을 시작할 때 작업판 위의 견과류 개수를 센다.
 2. 주문 수량만큼 집은 뒤 개수를 다시 센다.
@@ -263,7 +275,9 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
 
 <a name="cluster-push"></a>
 
-**군집 판정과 밀어서 분리 (발표 자료)** — 붙어 있는 견과류는 그리퍼 손가락이 옆 알을 건드려 실패하기 쉽다. 대상 T 와 가장 가까운 이웃 N 의 회전 박스 사이 간격을 구해 군집인지 판정하고, 군집이면 그리퍼를 닫은 채 밀어 떼어 놓는다.
+**군집 판정과 밀어서 분리 (발표 자료)**
+
+붙어 있는 견과류는 그리퍼 손가락이 옆 알을 건드려 실패하기 쉽다. 대상 T 와 가장 가까운 이웃 N 의 회전 박스 사이 간격을 구해 군집인지 판정하고, 군집이면 그리퍼를 닫은 채 밀어 떼어 놓는다.
 
 | 단계 | 계산 |
 |---|---|
@@ -330,7 +344,7 @@ L 과 S 는 박스의 긴 변과 짧은 변, ψ 는 박스의 각도다. 운영 
 | 운영 모델은 **nano** | 더 큰 small 모델 | 작은 가중치, 짧은 학습 시간 | 박스 정밀도는 small 보다 조금 낮음 |
 | 신뢰도 임계값은 **보수적으로** | 스윕 최적값 사용 | 오검출로 잘못 집는 일을 줄임 | 놓치는 검출이 늘 수 있음 |
 
-아래 세 건은 발표 자료의 모델 선택 과정에서 옮겼다. 열두 건의 결정 기록(맥락·대안·결과)은 [02-architecture.md §8](docs/report/02-architecture.md#8-설계-결정-기록) 에 있다.
+표의 마지막 세 건은 발표 자료의 모델 선택 과정에서 옮겼다. 열두 건의 결정 기록(맥락·대안·결과)은 [02-architecture.md §8](docs/report/02-architecture.md#8-설계-결정-기록) 에 있다.
 
 ## 7. 문제 해결 사례
 
@@ -367,7 +381,7 @@ L 과 S 는 박스의 긴 변과 짧은 변, ψ 는 박스의 각도다. 운영 
 
 <p align="center">
   <img src="docs/assets/obb-detection-result.png" alt="견과류 영상에 회전 사각형과 클래스, 신뢰도가 표시된 검출 결과 화면" width="480"><br>
-  <sub>회전 사각형(OBB) 검출 결과 예 — 종류·신뢰도와 함께 물체의 방향이 사각형의 기울기로 나온다. 학습 과정은 <a href="experiments/README.md">experiments</a>.</sub>
+  <sub>회전 사각형(OBB) 검출 결과 예. 종류·신뢰도와 함께 물체의 방향이 사각형의 기울기로 나온다. 학습 과정은 <a href="experiments/README.md">experiments</a> 에 있다.</sub>
 </p>
 
 **발표에서 보인 것**
@@ -445,9 +459,13 @@ ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 cd src/cobot2/web_stt_supabase_v2 && npm install && npm run dev
 ```
 
-**하드웨어 없이 흐름만 확인** — mock 인식·로봇·주문으로 상태 머신을 돌리는 절차는 [docs/03_run_manual.md §5](docs/03_run_manual.md), mock ↔ 실기를 가르는 네 개의 스위치와 조합 예시는 [cobot_bringup](cobot_bringup/README.md) 에 있다.
+**하드웨어 없이 흐름만 확인**
 
-**단계별 점검 도구** — 종류 하나만 집기(`pick_one.py`), 할당량대로 연속 집기(`pick_all.py`), 검출 시각화(`yolo_rqt_view.py`): [scripts](scripts/README.md).
+mock 인식·로봇·주문으로 상태 머신을 돌리는 절차는 [docs/03_run_manual.md §5](docs/03_run_manual.md), mock ↔ 실기를 가르는 네 개의 스위치와 조합 예시는 [cobot_bringup](cobot_bringup/README.md) 에 있다.
+
+**단계별 점검 도구**
+
+종류 하나만 집기(`pick_one.py`), 할당량대로 연속 집기(`pick_all.py`), 검출 시각화(`yolo_rqt_view.py`) 도구는 [scripts](scripts/README.md) 에 있다.
 
 ## 11. 리포지토리 구조
 
