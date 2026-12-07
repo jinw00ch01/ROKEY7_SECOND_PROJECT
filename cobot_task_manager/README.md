@@ -82,7 +82,7 @@ cobot_task_manager/
 | `class_priority` | `[almond, cashew, pistachio, walnut]` | 동일 | 클래스 처리 순서 |
 | `conf_gate` | 0.40 | 0.40 | 후보 최소 confidence |
 | `min_depth_mm` | 2.0 | 2.0 | 후보 최소 base z |
-| `workspace_x/y min~max_mm` | 200~700 / -300~300 | 동일 | 후보 xy 범위 |
+| `workspace_x/y min~max_mm` | 200\~700 / -300\~300 | 동일 | 후보 xy 범위 |
 | `workspace_zmin_mm` / `zmax_mm` | **0.0 / 500.0** | **40.0 / 80.0** | 후보 z 범위 |
 | `return_xyz_mm` | **`[367, -150, 340]`** | **`[367, -125, 90]`** | 배출 위치 |
 | `return_zyz_deg` | `[168, 179, 168]` | 동일 | 배출 자세 |
@@ -212,11 +212,11 @@ stateDiagram-v2
 | 좌표 유효 | `transform_valid == true` |
 | 신뢰도 | `confidence ≥ 0.40` |
 | 최소 높이 | `base_xyz.z > 2.0` |
-| workspace | x 200~700, y -300~300, **z 40~80** mm |
+| workspace | x 200\~700, y -300\~300, **z 40\~80** mm |
 
 남은 후보는 **OBB 픽셀 면적(`width × height`) 내림차순**, 동률이면 confidence 순으로 정렬해 첫 번째를 고른다. 면적이 큰 검출일수록 가려지지 않은 단독 견과류일 가능성이 높아 파지가 안정적이라는 판단이다. YOLO 점수는 작거나 일부 가려진 대상에서도 높게 나오는 경우가 있어 보조 기준으로만 쓴다.
 
-z 범위를 40~80 mm 로 좁힌 것은 관측된 견과류 윗면 높이(61~66 mm)에 맞춘 것이다. 깊이 결손 픽셀에서 나온 이상치(z 85 이상 등)를 걸러내 같은 클래스의 다른 후보가 선택되게 한다.
+z 범위를 40\~80 mm 로 좁힌 것은 관측된 견과류 윗면 높이(61\~66 mm)에 맞춘 것이다. 깊이 결손 픽셀에서 나온 이상치(z 85 이상 등)를 걸러내 같은 클래스의 다른 후보가 선택되게 한다.
 
 ### 4.6 goal 구성
 
@@ -356,7 +356,7 @@ primary 단계의 픽 실패는 기록하지 않는다. 재시도·skip 으로 �
 |---|---|---|
 | 2026-05-06 | `a828956` | 패키지와 초기 설정 추가 |
 | 2026-05-07 | `b6cecd8` | `file` 주문 공급원과 `/task/start` 트리거 경로 추가 |
-| 2026-05-07 | `9133df1` | `inter_pick_delay_sec` 도입 (이동 중 프레임으로 인한 좌표 오차 수정), 후보 z 범위 0~500 → 40~80, 배출 z 70 → 90 |
+| 2026-05-07 | `9133df1` | `inter_pick_delay_sec` 도입 (이동 중 프레임으로 인한 좌표 오차 수정), 후보 z 범위 0\~500 → 40\~80, 배출 z 70 → 90 |
 | 2026-05-07 | `9402030` | 클래스별 z 오프셋을 `cobot_config/config/pick_offsets.yaml` 로 이전 |
 | 2026-05-09 | `2ab751b` | 검증 라운드 도입 |
 | 2026-05-09 | `68d2674` | 군집 push 도입: 임계값 30, 진입 25, 배율 1.5, z +2, 상한 2 |
@@ -443,7 +443,7 @@ cd cobot_task_manager && python3 -m pytest test -q
 | 3 | **`autostart` 기본값이 true 이고 `bringup_supabase.launch.py` 가 이를 끄지 않는다.** 기동 직후 워커가 주문을 조회하므로, `robot_session` 에 `success=true` 인 이전 주문이 남아 있으면 `/task/start` 없이 그 주문이 실행된다(재시작으로 `request_id` 기억이 사라진 상태이기 때문). `success=false` 면 `aborted order_fetch_failed` 가 한 번 발행되고 이후 트리거는 정상 동작한다 | [bringup_supabase.launch.py](../cobot_bringup/launch/bringup_supabase.launch.py#L99-L112), [task_manager_node.py#L350-L351](cobot_task_manager/task_manager_node.py#L350-L351) | 운영 launch 에서 `task_autostart:=false` 를 기본으로 |
 | 4 | 사이클 도중 멈출 인터페이스가 없다. `/task/stop` 이 없고, 정지 이벤트는 노드 종료 시에만 설정된다. 따라서 `safety_stop` 상태는 사실상 종료 과정에서만 나타난다 | [task_manager_node.py#L372-L373](cobot_task_manager/task_manager_node.py#L372-L373) | `/task/stop` 서비스 추가, goal cancel 과 `/robot/stop` 연동 |
 | 5 | 액션 결과가 60 s 안에 오지 않으면 `aborted` 로 끝내지만 **goal 을 취소하지 않는다.** 로봇은 하던 동작을 계속한다 | [task_manager_node.py#L591-L594](cobot_task_manager/task_manager_node.py#L591-L594) | 타임아웃 시 `cancel_goal_async` 호출 |
-| 6 | workspace 가 로봇 제어(z 0~500)와 이 노드(z 40~80)에 따로 정의돼 있다 | 두 yaml | 공용 설정으로 단일화 |
+| 6 | workspace 가 로봇 제어(z 0\~500)와 이 노드(z 40\~80)에 따로 정의돼 있다 | 두 yaml | 공용 설정으로 단일화 |
 | 7 | `yaml` 없이 실행하면 코드 기본값(z 0~500, 군집 임계값 35, 배출 z 340 등)이 운영 값과 크게 다르다 | §3.2 | 코드 기본값을 운영 값과 맞추거나 필수 파라미터로 선언 |
 | 8 | `cluster_push` 의 `dist=` 와 `ClusterPlan.neighbor_distance_mm` 는 판정에 쓰는 gap 이 아니라 **중심 거리**다. 로그만 보면 임계값(10 mm)과 맞지 않아 보인다 | [cluster_policy.py#L111-L117](cobot_task_manager/cluster_policy.py#L111-L117) | gap 을 함께 기록 |
 | 9 | 워커 스레드의 예상 밖 예외는 잡히지 않는다. 스레드가 조용히 끝나고 `/task/result` 가 나가지 않아 웹 화면이 타임아웃까지 기다린다 | [task_manager_node.py#L848-L950](cobot_task_manager/task_manager_node.py#L848-L950) | `_run` 전체를 감싸 `aborted` 로 보고 |

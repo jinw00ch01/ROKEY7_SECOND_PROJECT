@@ -177,7 +177,7 @@ experiment_03을 기반으로 두 가지 축에서 개선을 시도:
 
 ### 5.4 추론 속도 (RTX 5060 Laptop, imgsz = 800)
 
-preprocess 1~3 ms + inference 6~10 ms + postprocess 2~3 ms ≈ **10~16 ms / image**
+preprocess 1\~3 ms + inference 6\~10 ms + postprocess 2\~3 ms ≈ **10\~16 ms / image**
 
 ---
 
