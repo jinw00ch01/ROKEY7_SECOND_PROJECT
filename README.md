@@ -20,6 +20,12 @@ https://github.com/user-attachments/assets/b5312ea5-a9c8-4ad0-96b1-44bab715dc9d
   <sub>시연 영상. 왼쪽은 웹 화면(주문 문장 · 추천 조합 · 지금 집는 견과류), 오른쪽은 같은 시점의 로봇이고, 집은 견과류를 컨베이어 위에 내려놓는다. 재생기가 보이지 않으면 <a href="https://youtu.be/r4ntO0uRgcE">YouTube</a> 에서 볼 수 있다.</sub>
 </p>
 
+<!-- 군집 분리 예시 영상 자리 -->
+
+<p align="center">
+  <sub>군집 판정과 밀어서 분리의 실제 예시. 붙어 있는 견과류를 그리퍼를 닫은 채 밀어 떼어 놓은 뒤, 하나씩 집어 컨베이어 위에 내려놓는다. 판정 방법과 밀기 경로는 <a href="#cluster-push">5. 핵심 기술의 군집 판정과 밀어서 분리</a>에, 구현은 <a href="docs/08_cluster_handling_implementation.md">군집 처리 구현 보고</a>에 있다.</sub>
+</p>
+
 ---
 
 ## 목차
@@ -316,6 +322,8 @@ sequenceDiagram
   <img src="docs/assets/presentation/verification-flow.jpg" alt="집기 후 재탐지와 개수 비교, 재시도 정책으로 이어지는 순서도" width="820"><br>
   <sub>집은 뒤 전체를 다시 탐지해 목표 종류의 개수가 줄었는지 본다. 줄지 않았으면 재시도 정책으로 넘어간다. (발표 자료)</sub>
 </p>
+
+<a name="cluster-push"></a>
 
 **군집 판정과 밀어서 분리 (발표 자료)** — 붙어 있는 견과류는 그리퍼 손가락이 옆 알을 건드려 실패하기 쉽다. 대상 T 와 가장 가까운 이웃 N 의 회전 박스 사이 간격을 구해 군집인지 판정하고, 군집이면 그리퍼를 닫은 채 밀어 떼어 놓는다.
 
