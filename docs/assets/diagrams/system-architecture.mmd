@@ -1,0 +1,35 @@
+flowchart LR
+    user(["사용자"])
+
+    subgraph web["브라우저"]
+        voice["음성 오케스트레이터<br/>호출어, STT, LLM, TTS"]
+        view["상태 화면<br/>React, Three.js"]
+    end
+
+    supa[("Supabase<br/>세션, 재고, 예외 로그")]
+
+    subgraph ros["로봇 PC — ROS 2 Humble"]
+        tm["task_manager<br/>상태 머신, 정책"]
+        perc["perception<br/>YOLO-OBB, 3D 변환"]
+        ctrl["robot_control<br/>모션, 그리퍼"]
+        conv["conveyor"]
+        bridge["status_bridge"]
+    end
+
+    cam["RealSense"]
+    arm["M0609 + RG2"]
+    belt["컨베이어"]
+
+    user <-->|"음성"| voice
+    voice -->|"주문"| supa
+    supa -->|"실시간"| view
+    voice -->|"/task/start"| tm
+    supa -->|"주문 읽기"| tm
+    tm -->|"detect_once"| perc
+    tm -->|"pick_and_place"| ctrl
+    tm -->|"재고, 예외"| supa
+    tm --> bridge -->|"진행 상태"| supa
+    perc -.->|"TCP 자세"| ctrl
+    cam --> perc
+    ctrl --> arm
+    ctrl -->|"place_ready"| conv --> belt

@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor U as 사용자
+    participant W as 웹
+    participant DB as Supabase
+    participant TM as task_manager
+    participant P as perception
+    participant RC as robot_control
+    participant CV as conveyor
+
+    U->>W: 호출어, 답변 2회
+    W->>DB: 주문 게시 (조합, request_id)
+    W->>TM: /task/start
+    TM->>DB: 주문 읽기
+    TM->>P: 처음 개수 세기
+    loop 주문 수량만큼
+        TM->>P: detect_once
+        P-->>TM: 베이스 좌표, 파지 각
+        opt 이웃과 붙어 있음
+            TM->>RC: 밀어서 분리
+        end
+        TM->>RC: 집기, 놓기
+        RC->>CV: place_ready
+        CV->>CV: 5초 이송
+    end
+    loop 검증 최대 5회
+        TM->>P: 나중 개수 세기
+        TM->>RC: 부족분 다시 집기
+    end
+    TM->>DB: 완료
+    DB-->>W: 실시간 반영
+    W->>U: 완료 안내

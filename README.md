@@ -88,43 +88,10 @@ https://github.com/user-attachments/assets/030d7ea1-666e-4b2b-88ae-e53eabcc0823
   <sub>실제 구성 — Doosan M0609 와 그리퍼(카메라 장착), 견과류가 놓인 흰 작업판, 앞쪽의 컨베이어.</sub>
 </p>
 
-```mermaid
-flowchart LR
-    user(["사용자"])
-
-    subgraph web["브라우저"]
-        voice["음성 오케스트레이터<br/>호출어, STT, LLM, TTS"]
-        view["상태 화면<br/>React, Three.js"]
-    end
-
-    supa[("Supabase<br/>세션, 재고, 예외 로그")]
-
-    subgraph ros["로봇 PC — ROS 2 Humble"]
-        tm["task_manager<br/>상태 머신, 정책"]
-        perc["perception<br/>YOLO-OBB, 3D 변환"]
-        ctrl["robot_control<br/>모션, 그리퍼"]
-        conv["conveyor"]
-        bridge["status_bridge"]
-    end
-
-    cam["RealSense"]
-    arm["M0609 + RG2"]
-    belt["컨베이어"]
-
-    user <-->|"음성"| voice
-    voice -->|"주문"| supa
-    supa -->|"실시간"| view
-    voice -->|"/task/start"| tm
-    supa -->|"주문 읽기"| tm
-    tm -->|"detect_once"| perc
-    tm -->|"pick_and_place"| ctrl
-    tm -->|"재고, 예외"| supa
-    tm --> bridge -->|"진행 상태"| supa
-    perc -.->|"TCP 자세"| ctrl
-    cam --> perc
-    ctrl --> arm
-    ctrl -->|"place_ready"| conv --> belt
-```
+<p align="center">
+  <img src="docs/assets/diagrams/system-architecture.png" alt="사용자, 브라우저의 음성 오케스트레이터와 상태 화면, Supabase, 로봇 PC 의 task_manager · perception · robot_control · conveyor · status_bridge, RealSense, M0609 + RG2, 컨베이어 사이의 연결을 그린 구성도"><br>
+  <sub>구성 요소와 연결. 그림을 누르면 크게 볼 수 있다. 원본은 <a href="docs/assets/diagrams/system-architecture.mmd">system-architecture.mmd</a> 다.</sub>
+</p>
 
 웹과 로봇은 **Supabase 의 한 행**을 함께 읽고 쓴다. 웹은 주문을 쓰고 로봇은 진행 상태를 쓴다. ROS 로는 "시작하라"는 신호만 간다.
 계층·배치·인터페이스 목록은 [02-architecture.md](docs/report/02-architecture.md) 에 있다.
@@ -182,39 +149,10 @@ flowchart LR
   <sub>주문 처리 타임라인 (발표 자료). 대기 → 음성 수집 → 추천 → 작업 전달 → 작업 루프 → 검증 → 완료의 일곱 단계다. 아래 시퀀스 다이어그램은 같은 흐름을 구성 요소 사이의 호출로 풀어 쓴 것이다.</sub>
 </p>
 
-```mermaid
-sequenceDiagram
-    actor U as 사용자
-    participant W as 웹
-    participant DB as Supabase
-    participant TM as task_manager
-    participant P as perception
-    participant RC as robot_control
-    participant CV as conveyor
-
-    U->>W: 호출어, 답변 2회
-    W->>DB: 주문 게시 (조합, request_id)
-    W->>TM: /task/start
-    TM->>DB: 주문 읽기
-    TM->>P: 처음 개수 세기
-    loop 주문 수량만큼
-        TM->>P: detect_once
-        P-->>TM: 베이스 좌표, 파지 각
-        opt 이웃과 붙어 있음
-            TM->>RC: 밀어서 분리
-        end
-        TM->>RC: 집기, 놓기
-        RC->>CV: place_ready
-        CV->>CV: 5초 이송
-    end
-    loop 검증 최대 5회
-        TM->>P: 나중 개수 세기
-        TM->>RC: 부족분 다시 집기
-    end
-    TM->>DB: 완료
-    DB-->>W: 실시간 반영
-    W->>U: 완료 안내
-```
+<p align="center">
+  <img src="docs/assets/diagrams/workflow-sequence.png" alt="사용자, 웹, Supabase, task_manager, perception, robot_control, conveyor 사이의 호출 순서를 그린 시퀀스 다이어그램"><br>
+  <sub>주문 한 건의 호출 순서. 그림을 누르면 크게 볼 수 있다. 원본은 <a href="docs/assets/diagrams/workflow-sequence.mmd">workflow-sequence.mmd</a> 다.</sub>
+</p>
 
 구간별 계약, 상태 머신, 실패 경로는 [03-workflow.md](docs/report/03-workflow.md) 에 있다.
 
