@@ -365,7 +365,7 @@ erDiagram
 
 | 항목 | 내용 |
 |---|---|
-| 작업 영역 정의 중복 | 작업 관리자(z 40~80 mm)와 로봇 제어(z 0~500 mm)가 각자 YAML 에 영역을 갖는다 (KI-05) |
+| 작업 영역 정의 중복 | 작업 관리자(z 40\~80 mm)와 로봇 제어(z 0\~500 mm)가 각자 YAML 에 영역을 갖는다 (KI-05) |
 | 기동 단위 분산 | 컨베이어·rosbridge·웹이 주 launch 밖에 있다 (KI-06) |
 | 미사용 설정 | `cobot_config` 의 YAML 다섯 개와 `cobot_bringup/config/params.yaml` 은 어떤 노드도 읽지 않는다 (KI-04) |
 | 레거시 공존 | Firebase 경로, Python 음성 플로우, 스트림 검출 노드가 남아 있다 |

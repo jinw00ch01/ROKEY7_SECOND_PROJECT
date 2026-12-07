@@ -75,7 +75,7 @@ launch 가 노드를 `dsr01` 네임스페이스에 두지만, 아래 이름은 �
 | `place_y_margin_mm` | 3.0 | 3.0 | 3.0 | place_ready 판정의 TCP y 허용 오차 |
 | `place_ready_publish_period_sec` | 0.1 | 0.1 | 0.1 | place_ready 발행 주기 |
 | `workspace_enabled` | true | true | true | 서버 측 workspace guard 사용 여부 |
-| `workspace_x/y/z min~max_mm` | 200~700 / -300~300 / 0~500 | 동일 | 동일 | guard 범위 |
+| `workspace_x/y/z min~max_mm` | 200\~700 / -300\~300 / 0\~500 | 동일 | 동일 | guard 범위 |
 | `action_name` 등 이름 5종 | §3.1 의 이름 | 동일 | 동일 | 인터페이스 이름 재지정용 |
 
 `velocity` 한 값이 `movej`(관절, deg/s)와 `movel`(직선, mm/s)에 **같은 숫자로** 전달된다([doosan_motion_client.py](cobot_robot_control/doosan_motion_client.py#L99-L115)). 두 단위가 다르므로 값을 바꿀 때는 양쪽 동작을 모두 확인해야 한다.
@@ -358,7 +358,7 @@ cd cobot_robot_control && python3 -m pytest test -q
 | 5 | `/robot/home` 은 `_busy_lock` 을 보지 않는다. 픽앤플레이스 도중 호출되면 두 모션 명령이 겹칠 수 있다 | [robot_control_node.py#L399-L410](cobot_robot_control/robot_control_node.py#L399-L410) | 홈도 락을 확인하고 busy 면 거절 |
 | 6 | TCP y 판정이 실패하거나 조회가 예외를 내면 place_ready 가 올라가지 않아 **컨베이어가 움직이지 않는데도 액션은 성공**으로 끝난다 | [motion_sequence.py#L248-L253](cobot_robot_control/motion_sequence.py#L248-L253) | result 에 `place_confirmed` 추가 또는 경고 수준 실패 코드 |
 | 7 | 주석은 "retreat 시작과 동시에" place_ready 를 내린다고 하나, 실제로는 retreat 이동이 **끝난 뒤** 내린다. 동작에는 문제가 없고 True 구간이 그만큼 길다 | [motion_sequence.py#L255-L260](cobot_robot_control/motion_sequence.py#L255-L260) | 주석 정정 |
-| 8 | workspace 범위가 이 패키지(z 0~500)와 task manager(z 40~80)에 따로 정의돼 있다 | 두 yaml | 공용 설정([cobot_config](../cobot_config/README.md))으로 단일화 |
+| 8 | workspace 범위가 이 패키지(z 0\~500)와 task manager(z 40\~80)에 따로 정의돼 있다 | 두 yaml | 공용 설정([cobot_config](../cobot_config/README.md))으로 단일화 |
 | 9 | `dsr_msgs2` 를 mock 모드에서도 무조건 import 하고, mock 에서는 `/robot/get_current_pose` 가 항상 실패한다 | [robot_control_node.py#L258](cobot_robot_control/robot_control_node.py#L258) | mock 일 때 `MockMotionClient` 포즈를 돌려주는 분기 |
 | 10 | `velocity` 하나가 `movej`(deg/s)와 `movel`(mm/s)에 함께 쓰이고, import 한 `set_velx`/`set_accx` 는 사용하지 않는다 | [doosan_motion_client.py#L99-L115](cobot_robot_control/doosan_motion_client.py#L99-L115) | 관절·직선 속도 파라미터 분리 |
 | 11 | `tool_dio` 그리퍼 백엔드는 `NotImplementedError` 다. 노드는 `modbus` 가 아닌 모든 값을 mock 으로 처리하므로 `tool_dio` 로 설정하면 경고와 함께 **mock 그리퍼**가 된다 | [robot_control_node.py#L125-L143](cobot_robot_control/robot_control_node.py#L125-L143) | 알 수 없는 백엔드는 기동 실패로 처리 |

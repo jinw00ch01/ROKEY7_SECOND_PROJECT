@@ -85,9 +85,9 @@
 | ID | 심각도 | 내용 | 근거 | 제안 |
 |---|---|---|---|---|
 | KI-02 | 중간 | mock 모드에서도 로봇 제어 노드가 `dsr_msgs2` 를 임포트한다. Doosan 패키지 없이는 "하드웨어 없는 실행"이 되지 않는다 | `robot_control_node.py` 임포트부 | 실제 백엔드를 고를 때만 임포트 |
-| KI-03 | 중간 | 여러 파라미터의 코드 기본값과 운영 YAML 값이 크게 다르다. 인식: `depth_offset_mm` −5.0 대 −35.0, `conf_threshold` 0.40 대 0.75, `tcp_source` fixed 대 service. 작업 관리: 선별 z 0~500 대 40~80, 군집 임계값 35 대 10, 놓는 위치 z 340 대 90. YAML 없이 노드를 띄우면 전혀 다르게 동작한다 | 각 노드의 파라미터 선언부와 YAML | 코드 기본값을 운영 값에 맞추거나, 필수 파라미터로 선언 |
+| KI-03 | 중간 | 여러 파라미터의 코드 기본값과 운영 YAML 값이 크게 다르다. 인식: `depth_offset_mm` −5.0 대 −35.0, `conf_threshold` 0.40 대 0.75, `tcp_source` fixed 대 service. 작업 관리: 선별 z 0\~500 대 40\~80, 군집 임계값 35 대 10, 놓는 위치 z 340 대 90. YAML 없이 노드를 띄우면 전혀 다르게 동작한다 | 각 노드의 파라미터 선언부와 YAML | 코드 기본값을 운영 값에 맞추거나, 필수 파라미터로 선언 |
 | KI-04 | 중간 | `cobot_config` 의 YAML 다섯 개와 `cobot_bringup/config/params.yaml` 은 어떤 노드도 읽지 않는다. 그 안의 값(작업 영역, 깊이 보정)이 실제와 달라 읽는 사람을 오도한다 | [cobot_config README](../../cobot_config/README.md) | 삭제하거나 실제로 연결 |
-| KI-05 | 중간 | 작업 영역이 두 곳에 따로 정의돼 있다(작업 관리자 z 40~80 mm, 로봇 제어 z 0~500 mm). 뜻은 다르지만(선별용·안전용) 한쪽만 고치기 쉽다 | 두 YAML | 공유 설정으로 모으고 용도를 이름에 드러낸다 |
+| KI-05 | 중간 | 작업 영역이 두 곳에 따로 정의돼 있다(작업 관리자 z 40\~80 mm, 로봇 제어 z 0\~500 mm). 뜻은 다르지만(선별용·안전용) 한쪽만 고치기 쉽다 | 두 YAML | 공유 설정으로 모으고 용도를 이름에 드러낸다 |
 | KI-06 | 중간 | 컨베이어 이송은 "속도 80 으로 5초"의 시간 기반 개루프다. 벨트 도착을 확인하지 않는다. 컨베이어·rosbridge·웹은 주 launch 에 포함되지 않아 따로 띄워야 한다 | `conveyor_controller.yaml`, launch | 도착 센서, 통합 launch |
 | KI-14 | 중간 | 캘리브레이션 행렬 경로와 DB 자격증명 파일의 기본 경로가 `~/cobot_ws/src/cobot2/...` 로 고정돼 있다. 행렬 파일은 설치 대상에도 없다 | `perception.yaml`, `bringup_supabase.launch.py` | 다른 자원과 같은 리졸버 사용, 설치 대상에 추가 |
 | KI-23 | 중간 | `bringup_supabase.launch.py` 는 `.env` 파일이 없으면 자격증명 환경 변수를 **빈 문자열로 설정**한다. 셸에서 미리 export 해 둔 값이 덮여 DB 연동이 조용히 꺼진다 | [cobot_bringup README](../../cobot_bringup/README.md) | 파일이 없으면 기존 환경을 그대로 둔다 |
